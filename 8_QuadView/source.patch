@@ -1,0 +1,160 @@
+diff --git a/src/experiment/views4.cpp b/src/experiment/views4.cpp
+index d2c4c25..231fed0 100644
+--- a/src/experiment/views4.cpp
++++ b/src/experiment/views4.cpp
+@@ -24,6 +24,7 @@ namespace aceqv {
+ namespace {
+ 
+ constexpr int kViews = 4;
++std::atomic<uint64_t> startupExtent{0};
+ constexpr uint64_t kReportEveryFrames = 900;
+ 
+ using ViewCountFn = int (*)(void* renderer);
+@@ -374,6 +375,8 @@ void* viewportHook(void* renderer, void* out, const float* renderSize, int view)
+         viewportMismatch.fetch_add(1, std::memory_order_relaxed);
+         return result;
+     }
++    uint64_t emptyExtent = 0;
++    startupExtent.compare_exchange_strong(emptyExtent, (static_cast<uint64_t>(width) << 32) | static_cast<uint32_t>(height));
+     const ViewRect r = views4_rect(layout, view, width, height);
+     const int left = r.left;
+     const float w = static_cast<float>(r.width), h = static_cast<float>(r.height);
+@@ -1249,4 +1252,11 @@ void views4_frame_end() {
+     }
+ }
+ 
++bool views4_startup_extent(int& width, int& height) {
++    const uint64_t extent = startupExtent.load();
++    width = static_cast<int>(extent >> 32);
++    height = static_cast<int>(extent & 0xffffffffu);
++    return width >= 4 && height > 0;
++}
++
+ }  // namespace aceqv
+diff --git a/src/experiment/views4.h b/src/experiment/views4.h
+index 7e6e4e7..214517e 100644
+--- a/src/experiment/views4.h
++++ b/src/experiment/views4.h
+@@ -15,6 +15,10 @@
+ 
+ namespace aceqv {
+ 
++// Startup render extent seen by the same viewport hook that logs the atlas layout.
++// Inferred occupied region for the experimental unscaled-atlas workaround; restart after graphics changes.
++bool views4_startup_extent(int& width, int& height);
++
+ // Where the four views sit in ACE's target (views4_layout.h): equal quarters unless set. Call
+ // before views4_start.
+ void views4_set_layout(const Views4Layout& layout);
+diff --git a/src/quad/views4_layout.h b/src/quad/views4_layout.h
+index 17afc77..1d00e6c 100644
+--- a/src/quad/views4_layout.h
++++ b/src/quad/views4_layout.h
+@@ -117,8 +117,11 @@ inline ViewRect views4_rect(const Views4Layout& l, int view, int targetWidth, in
+ }
+ 
+ // The rect as a texture region (u0, v0, du, dv) of a target of that size.
+-inline void views4_uv(const Views4Layout& l, int view, int targetWidth, int targetHeight, float (&uv)[4]) {
+-    const ViewRect r = views4_rect(l, view, targetWidth, targetHeight);
++inline void views4_uv(const Views4Layout& l, int view, int targetWidth, int targetHeight, float (&uv)[4],
++                      int activeWidth = 0, int activeHeight = 0) {
++    // Layout uses occupied pixels; UVs remain normalized to the full allocation.
++    const ViewRect r = views4_rect(l, view, activeWidth > 0 ? activeWidth : targetWidth,
++                                  activeHeight > 0 ? activeHeight : targetHeight);
+     uv[0] = static_cast<float>(r.left) / static_cast<float>(targetWidth);
+     uv[1] = 0;
+     uv[2] = static_cast<float>(r.width) / static_cast<float>(targetWidth);
+diff --git a/src/xr_layer.cpp b/src/xr_layer.cpp
+index ecee0c8..fbc729d 100644
+--- a/src/xr_layer.cpp
++++ b/src/xr_layer.cpp
+@@ -86,6 +86,8 @@ struct Experiment {
+     bool views4ShowCopies = false;         // views4 debug: submit quarters 2-3 (the copies) instead of 0-1
+     bool views4EyesOnlyAdvance = false;    // views4: skip the history-slot advance for views 2-3 (views4.h)
+     bool views4Compose = false;            // views4: blend the focus views into the outer views (native-size output)
++    int sourceNumerator = 1, sourceDenominator = 1; // opt-in unscaled-atlas workaround
++    bool sourceAuto = false; // use startup viewport extent, not a fixed DLSS ratio
+     bool views4NoMask = false;             // views4: empty hidden-area mesh (default when composing)
+     bool views4EyeCamera = false;          // views4: focus views render the eyes' own cameras (diagnostic)
+     bool passCensus = false;              // log a per-pipeline draw/dispatch census (probe/pass_census.h)
+@@ -236,6 +238,9 @@ void load_experiment() {
+                              static_cast<DWORD>(std::size(experiment.views4Callers)), ini.c_str());
+     GetPrivateProfileStringW(L"experiment", L"views4_borrow", L"", experiment.views4Borrow,
+                              static_cast<DWORD>(std::size(experiment.views4Borrow)), ini.c_str());
++    experiment.sourceAuto = GetPrivateProfileIntW(L"experiment", L"views4_source_auto", 0, ini.c_str()) != 0;
++    experiment.sourceDenominator = std::clamp(static_cast<int>(GetPrivateProfileIntW(L"experiment", L"views4_source_denominator", 1, ini.c_str())), 1, 16);
++    experiment.sourceNumerator = std::clamp(static_cast<int>(GetPrivateProfileIntW(L"experiment", L"views4_source_numerator", 1, ini.c_str())), 1, experiment.sourceDenominator);
+     experiment.views4ShowCopies = GetPrivateProfileIntW(L"experiment", L"views4_show_copies", 0, ini.c_str()) != 0;
+     experiment.views4EyesOnlyAdvance =
+         GetPrivateProfileIntW(L"experiment", L"views4_eyes_only_advance", 0, ini.c_str()) != 0;
+@@ -1179,8 +1184,18 @@ void views4_compose() {
+         const int w = static_cast<int>(quad.appW), h = static_cast<int>(quad.appH);
+         // At the sizes this frame was rendered with (live resolution); launch sizes until the first record.
+         const Views4Layout layout = views4_with_live(experiment.views4Layout, frame.live, frame.width, frame.height);
+-        views4_uv(layout, e, w, h, eyes[e].outerSource);
+-        views4_uv(layout, e + 2, w, h, eyes[e].focusSource);
++        int activeW = std::max(4, w * experiment.sourceNumerator / experiment.sourceDenominator);
++        int activeH = std::max(1, h * experiment.sourceNumerator / experiment.sourceDenominator);
++        int detectedW = 0, detectedH = 0;
++        if (experiment.sourceAuto && views4_startup_extent(detectedW, detectedH) && detectedW <= w && detectedH <= h) {
++            activeW = detectedW;
++            activeH = detectedH;
++        }
++        views4_uv(layout, e, w, h, eyes[e].outerSource, activeW, activeH);
++        views4_uv(layout, e + 2, w, h, eyes[e].focusSource, activeW, activeH);
++        if (quad.composed == 0 && e == 0)
++            logf("atlas-fix v2: source %dx%d, allocation %dx%d, startup-auto=%d, detected=%dx%d", activeW, activeH, w, h,
++                 experiment.sourceAuto, detectedW, detectedH);
+         eyes[e].feather = static_cast<float>(experiment.feather);
+         // The outline (debug_border) is drawn by the compositor along the focus area's exact edge,
+         // turned and rounded as it is.
+diff --git a/tests/compositor_test.cpp b/tests/compositor_test.cpp
+index 75151f2..d9ea4b6 100644
+--- a/tests/compositor_test.cpp
++++ b/tests/compositor_test.cpp
+@@ -4,6 +4,7 @@
+ // where the per-eye focus rectangles say.
+ #include <cmath>
+ #include <cstdio>
++#include <array>
+ #include <cstring>
+ 
+ #include <dxgi1_6.h>
+@@ -238,6 +239,37 @@ int main() {
+     std::printf("%s debug captures written (%ls-*.png)\n", saved && exists ? "ok  " : "FAIL", prefix.c_str());
+     failures += saved && exists ? 0 : 1;
+ 
++    // Reproduce the captured ACE atlas: four 986x792 views inside a 5916x1188 allocation.
++    {
++        const auto layout = views4_layout(0.3, 0.3);
++        for (const auto dims : {std::array<int,4>{9340,1875,7022,1409}, std::array<int,4>{11676,2344,8778,1762}, std::array<int,4>{11676,2344,11676,2344}}) {
++            bool ok = true;
++            for (int v = 0; v < 4; ++v) {
++                float uv[4];
++                views4_uv(layout, v, dims[0], dims[1], uv, dims[2], dims[3]);
++                const int quarter = dims[2] / 4;
++                ok &= std::abs(uv[0] * dims[0] - v * quarter) < 0.002f;
++                ok &= std::abs(uv[2] * dims[0] - quarter) < 0.002f;
++                ok &= std::abs(uv[3] * dims[1] - dims[3]) < 0.002f;
++            }
++            std::printf("%s atlas extent %dx%d in %dx%d\n", ok ? "ok  " : "FAIL", dims[2], dims[3], dims[0], dims[1]);
++            failures += ok ? 0 : 1;
++        }
++        bool valid = true, unchanged = true;
++        for (int v = 0; v < 4; ++v) {
++            float uv[4], original[4], full[4];
++            views4_uv(layout, v, 5916, 1188, uv, 3944, 792);
++            valid &= std::abs(uv[0] * 5916 - v * 986) < 0.001f;
++            valid &= std::abs(uv[2] * 5916 - 986) < 0.001f;
++            valid &= std::abs(uv[3] * 1188 - 792) < 0.001f;
++            valid &= (uv[0] + uv[2]) * 5916 <= 3944.001f;
++            views4_uv(layout, v, 5916, 1188, original);
++            views4_uv(layout, v, 5916, 1188, full, 5916, 1188);
++            for (int i = 0; i < 4; ++i) unchanged &= original[i] == full[i];
++        }
++        std::printf("%s occupied atlas UVs and default compatibility\n", valid && unchanged ? "ok  " : "FAIL");
++        failures += valid && unchanged ? 0 : 1;
++    }
+     // views4 layout: equal quarters reproduce the old `quarter = width / 4` rects, unequal ones abut.
+     {
+         const Views4Layout equal = views4_layout(0.4, 0.4);

@@ -1,0 +1,18 @@
+{
+    "version":  "2026.11.02-atlas-v2-kit",
+    "files":  [
+                  {
+                      "path":  "ace\\ace-quadview.dll",
+                      "sha256":  "D482530F3B817C20A4FDEECF3EC7C3CAA4ABCC0DE061616C5AF0E8603B50364F"
+                  },
+                  {
+                      "path":  "ace\\XR_APILAYER_ACE_quadview.json",
+                      "sha256":  "CE2D4F6E508F068E1F7F5BB0A1821237F924F4051F0561B2B0BC7BEC78D4A9BD"
+                  },
+                  {
+                      "path":  "defaults.ini",
+                      "sha256":  "34C8D915E4EDBA23DCEBF0656DCB3C70CF0558FE92A29B6BEA0D39D40043449E"
+                  }
+              ],
+    "aceSha256":  "ab11fc2a35ef9c2c61c6e0bcbdeb755b0d7787d101c3fdebfee12df3eadedbcb"
+}

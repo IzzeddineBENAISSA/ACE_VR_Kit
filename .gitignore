@@ -1,0 +1,32 @@
+# Personal machine data / runtime state
+_backups/
+**/backups/
+quarantaine/
+profils/
+logs/
+quadview/runs/
+quadview/restored-sessions/
+state.json
+calibration.json
+active-session.json
+*.log
+*.dmp
+*.pdb
+*.etl
+*.env
+.env*
+*.pem
+*.key
+*.pfx
+*.p12
+*.dpapi
+__pycache__/
+.venv/
+.vs/
+.vscode/
+# Distribute large third-party payloads through Releases, not Git history.
+*.dll
+*.exe
+*.msi
+*.zip
+*.7z

@@ -1,0 +1,109 @@
+<TabItem xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Header="QuadView / NR">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <StackPanel Margin="0,0,12,0">
+      <TextBlock Text="QuadView et Neural Rendering" Foreground="#E6E8EE" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,6"/>
+      <CheckBox x:Name="QvEnabled" Content="Activer QuadView (suspend Cheeky SR et NR pendant la session)" FontSize="14"/>
+      <TextBlock x:Name="QvState" Text="Lecture des réglages…" Foreground="#6CC4FF" Margin="0,4,0,8"/>
+      <WrapPanel>
+        <Button x:Name="BtnQvSave" Content="Enregistrer"/>
+        <Button x:Name="BtnQvPlan" Content="Vérifier le lancement"/>
+        <Button x:Name="BtnQvLaunch" Content="Lancer ACE en VR" Style="{DynamicResource Primary}"/>
+        <Button x:Name="BtnQvRefresh" Content="Actualiser"/>
+      </WrapPanel>
+    </StackPanel>
+    <ScrollViewer x:Name="QvScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel x:Name="QvForm" Margin="0,0,12,0">
+        <GroupBox Header="Profil et budget de rendu">
+          <StackPanel>
+            <DockPanel Margin="0,0,0,6">
+              <TextBlock Text="Préréglage" VerticalAlignment="Center" Width="100"/>
+              <ComboBox x:Name="QvPreset" SelectedValuePath="Tag" MinWidth="240" HorizontalAlignment="Left">
+                <ComboBoxItem Tag="Custom" Content="Personnalisé"/>
+                <ComboBoxItem Tag="Performance" Content="Performance — périphérie 30 %, centre 100 %"/>
+                <ComboBoxItem Tag="Balanced" Content="Équilibré — périphérie 40 %, centre 125 %"/>
+                <ComboBoxItem Tag="Quality" Content="Qualité — périphérie 60 %, centre 150 %"/>
+              </ComboBox>
+            </DockPanel>
+            <TextBlock x:Name="QvCost" Foreground="#9CC9F0"/>
+            <TextBlock x:Name="QvResolutionInfo" Foreground="#9AA0AE" FontSize="12" Margin="0,3,0,3"/>
+            <CheckBox x:Name="QvAutoFit" Content="Réduire automatiquement les résolutions qui dépassent la limite estimée"/>
+            <TextBlock Text="Estimation avec la densité ACE à 100 %. Les profils réduisent le travail en pixels ; les FPS dépendent aussi du circuit, du CPU et des effets. Le casque reste à tester." Foreground="#9AA0AE" FontSize="12"/>
+          </StackPanel>
+        </GroupBox>
+        <Grid x:Name="QvQuadOptions">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <GroupBox Header="QuadView : image et regard" Margin="0,0,12,12">
+            <StackPanel>
+              <CheckBox x:Name="QvGaze" Content="Suivre le regard (eye tracking)"/>
+              <TextBlock x:Name="QvTracking" Foreground="#9AA0AE" FontSize="12" Margin="0,0,0,8"/>
+              <TextBlock x:Name="QvOuterLabel"/><Slider x:Name="QvOuter" Minimum="10" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,3,0,8"/>
+              <TextBlock x:Name="QvDensityLabel"/><Slider x:Name="QvDensity" Minimum="25" Maximum="250" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,3,0,8"/>
+              <TextBlock x:Name="QvWidthLabel"/><Slider x:Name="QvWidth" Minimum="10" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,3,0,8"/>
+              <TextBlock x:Name="QvHeightLabel"/><Slider x:Name="QvHeight" Minimum="10" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,3,0,8"/>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Grid.Column="1" Header="QuadView : transition et diagnostic">
+            <StackPanel>
+              <TextBlock x:Name="QvFeatherLabel"/><Slider x:Name="QvFeather" Minimum="0" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,3,0,8"/>
+              <TextBlock x:Name="QvRadiusLabel"/><Slider x:Name="QvRadius" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,3,0,8"/>
+              <CheckBox x:Name="QvBorder" Content="Afficher le contour de la zone nette"/>
+              <CheckBox x:Name="QvCaptures" Content="Captures de diagnostic (saccades ponctuelles)"/>
+              <CheckBox x:Name="QvGpuTiming" Content="Mesurer le temps GPU dans les journaux"/>
+              <TextBlock x:Name="QvGpuResult" Foreground="#9AA0AE" FontSize="12" Margin="0,5,0,0"/>
+              <TextBlock Text="Mesure GPU partielle, pas un compteur FPS. Désactiver les captures pour comparer les profils sur une même scène." Foreground="#9AA0AE" FontSize="12" Margin="0,5,0,0"/>
+            </StackPanel>
+          </GroupBox>
+        </Grid>
+        <GroupBox Header="Mode sans QuadView : Cheeky et Neural Rendering">
+          <StackPanel>
+            <ComboBox x:Name="QvCheekyMode" SelectedValuePath="Tag" HorizontalAlignment="Left" MinWidth="370" Margin="0,0,0,6">
+              <ComboBoxItem Tag="Disabled" Content="Sans Cheeky : rendu habituel d’ACE"/>
+              <ComboBoxItem Tag="SR" Content="Cheeky SR : DLSS fovéal"/>
+              <ComboBoxItem Tag="NR" Content="Neural Rendering seul (SR fovéal désactivé)"/>
+              <ComboBoxItem Tag="SR_NR" Content="Cheeky SR + Neural Rendering"/>
+            </ComboBox>
+            <TextBlock x:Name="QvModeHint" Foreground="#F0B35A" Margin="0,0,0,8"/>
+            <Grid x:Name="QvNrOptions">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <StackPanel Margin="0,0,16,0">
+                <TextBlock x:Name="QvNrScaleLabel"/><Slider x:Name="QvNrScale" Minimum="25" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,3,0,8"/>
+                <TextBlock x:Name="QvNrIntensityLabel"/><Slider x:Name="QvNrIntensity" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,3,0,8"/>
+                <TextBlock Text="Passage Neural Rendering" Margin="0,0,0,3"/>
+                <ComboBox x:Name="QvNrOrder" SelectedValuePath="Tag" Margin="0,0,0,8">
+                  <ComboBoxItem Tag="Before" Content="Avant l’upscaling (moins de pixels à traiter)"/>
+                  <ComboBoxItem Tag="After" Content="Après l’upscaling (plus de pixels à traiter)"/>
+                </ComboBox>
+              </StackPanel>
+              <StackPanel Grid.Column="1">
+                <CheckBox x:Name="QvNrFoveated" Content="Limiter NR à une zone fovéale"/>
+                <CheckBox x:Name="QvNrUseSr" Content="Reprendre la zone et la forme du SR"/>
+                <StackPanel x:Name="QvNrZone">
+                  <TextBlock x:Name="QvNrWidthLabel"/><Slider x:Name="QvNrWidth" Minimum="10" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,3,0,8"/>
+                  <TextBlock x:Name="QvNrHeightLabel"/><Slider x:Name="QvNrHeight" Minimum="10" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,3,0,8"/>
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+            <TextBlock Text="SR/NR nécessitent le DLSS activé dans ACE et les composants Cheeky/DLSS installés. F8 permet de vérifier que NR traite réellement l’image. Le kit contrôle les fichiers requis ; il ne certifie pas le rendu de NR dans ACE." Foreground="#9AA0AE" FontSize="12"/>
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Modules et protections au lancement">
+          <StackPanel>
+            <CheckBox x:Name="QvToolkit" Content="Conserver OpenXR Toolkit (couleurs et statistiques)"/>
+            <CheckBox x:Name="QvHelmet" Content="Conserver le casque de pilote Le Dour"/>
+            <TextBlock Text="Ordre imposé : QuadView → Toolkit → Le Dour → runtime ; ou Toolkit → Le Dour → Cheeky → runtime. Les couches non sélectionnées, les autres fovéations OpenXR et VectorXR sont suspendus pour la session." Margin="0,5,0,5"/>
+            <TextBlock Text="QuadView : crop, VRS, upscaling et résolution forcée du Toolkit neutralisés. Mode Cheeky : VRS, upscaling et turbo du Toolkit neutralisés. Le crop Le Dour doit rester nul dans les deux modes. Restauration à la fermeture du jeu." Foreground="#9AA0AE" FontSize="12"/>
+            <TextBlock Text="Dans ACE avec QuadView : DLSS OFF, fovéation native OFF, densité 100 %, résolution dynamique OFF si disponible. Ces réglages ne sont pas lus par le kit. Redémarrer ACE après une modification de résolution ou de DLSS. Le ghosting résiduel reste à diagnostiquer." Foreground="#F0B35A" Margin="0,8,0,8"/>
+            <WrapPanel>
+              <Button x:Name="BtnQvRestore" Content="Restaurer après interruption"/>
+              <Button x:Name="BtnQvLogs" Content="Ouvrir les journaux"/>
+            </WrapPanel>
+            <TextBlock x:Name="QvChain" Foreground="#9CC9F0" FontSize="12"/>
+            <TextBlock x:Name="QvLastLaunch" Foreground="#F0B35A" FontSize="12" Margin="0,6,0,0"/>
+            <TextBlock Text="Les valeurs modifiées dans F8 sont conservées à la fermeture ; les autres valeurs temporaires sont restaurées. Une sauvegarde est conservée dans quadview/restored-sessions. Le profil choisi sera réappliqué au prochain lancement depuis cette page. Les lancements Steam restent indépendants." Foreground="#9AA0AE" FontSize="12" Margin="0,8,0,0"/>
+          </StackPanel>
+        </GroupBox>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</TabItem>

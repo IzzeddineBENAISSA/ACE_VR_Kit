@@ -1,0 +1,17 @@
+{
+  "_comment": "See settings.help.txt in this folder for what each field does. Set enabled to true to activate the layer.",
+  "enabled": false,
+  "crop_left_percent": 0,
+  "crop_right_percent": 0,
+  "crop_top_percent": 0,
+  "crop_bottom_percent": 0,
+  "live_edit": false,
+  "helmet_overlay": {
+    "enabled": false,
+    "image": "helmet-F1_medium.png",
+    "distance_m": 0.25,
+    "brightness": 0.25,
+    "horizontal_fov_deg": 115,
+    "vertical_offset_deg": -8
+  }
+}

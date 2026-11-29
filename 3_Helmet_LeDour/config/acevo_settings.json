@@ -1,0 +1,17 @@
+{
+    "_comment":  "SOLUTION 2 (PDF) : crop fait par Toolkit (fov_up=69 fov_down=78, 5184x2704). Le Dour = casque seulement, crop a 0. Solution 1 sauvegardee dans acevo_settings.solution1.json",
+    "enabled":  true,
+    "crop_left_percent":  0,
+    "crop_right_percent":  0,
+    "crop_top_percent":  0,
+    "crop_bottom_percent":  0,
+    "live_edit":  true,
+    "helmet_overlay":  {
+                           "enabled":  true,
+                           "image":  "helmet-F1_medium.png",
+                           "distance_m":  0.15,
+                           "brightness":  0.25,
+                           "horizontal_fov_deg":  125,
+                           "vertical_offset_deg":  -14
+                       }
+}

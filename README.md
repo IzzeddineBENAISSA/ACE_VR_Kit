@@ -1,7 +1,7 @@
-# ACE VR Pulse 4.3.5
+# ACE VR Pulse 4.3.7
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · Français / English
 
-[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.5/ACE-VR-Pulse-4.3.5-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.5) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
+[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.7/ACE-VR-Pulse-4.3.7-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.7) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
 
 Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cible FPS** suit la fréquence active du casque. Le niveau de performance réel dépend de la scène et du matériel. L’application détecte le CPU, la mémoire, le GPU associé au casque et la résolution recommandée par œil. Elle ne remplace pas les DLL NVIDIA du jeu.
 
@@ -19,10 +19,10 @@ Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cibl
 
 ### Cheeky dans le casque et suivi oculaire
 
-Si une version 4.3.1 à 4.3.4 était déjà configurée, il suffit de lancer **la nouvelle application** depuis le nouveau dossier, sans réinstaller les modules déjà prêts. Dans **Modules VR**, activer **Cheeky** et **Menu VR et suivi du regard**, puis démarrer **Équilibre**. Les modifications prennent effet au prochain lancement.
+Si une version 4.3.1 à 4.3.6 était déjà configurée, il suffit de lancer **la nouvelle application** depuis le nouveau dossier, sans réinstaller les modules déjà prêts. Dans **Modules VR**, activer **Cheeky** et **Menu VR et suivi du regard**, puis démarrer **Équilibre**. Les modifications prennent effet au prochain lancement.
 
 - Porter le casque et autoriser/calibrer le suivi oculaire dans son logiciel. Vérifier **F8 → Stereo / Gaze → Eye Tracking Ready: Yes** et **Latest alignment: OpenXR**. L’affichage dépend des capacités du casque, des autorisations et du runtime. Un menu visible ne prouve pas à lui seul que le regard est suivi.
-- En Équilibre, EVO synchronise les actions oculaires et Cheeky traite le regard. Le VRS d’EVO reste désactivé pour éviter un double traitement. Le mode VR démarre sans simulation, génération d’images ni rendu neuronal. Avec l’apprentissage désactivé, Pulse ne change pas le fichier VR : activer le suivi oculaire dans les options VR d’EVO si nécessaire.
+- En Équilibre, EVO synchronise les actions oculaires et Cheeky traite le regard. Le VRS d’EVO reste désactivé pour éviter un double traitement. Le mode VR démarre sans simulation ni génération d’images. Le NR est optionnel. Avec l’apprentissage désactivé, Pulse ne change pas le fichier VR : activer le suivi oculaire dans les options VR d’EVO si nécessaire.
 - **Depuis la 4.3.5** : en Équilibre avec Cheeky VR, Pulse utilise **Full crop search** et **Only on view or dimension changes**. Cheeky recherche la correspondance des deux images et conserve la calibration confirmée tant que les vues ne changent pas. Les préférences précédentes sont restaurées à la sortie.
 - Après avoir rejoint le Free Roam, ouvrez **F8 → Diagnostics**. Vérifiez **Eye tracking: Yes**, **Stereo alignment: OpenXR** et **Eye mapping: Active**. Un signal de regard valide ne suffit pas si l’association des images est bloquée. Si le cadrage change en jeu sans que les dimensions changent et que l’alignement est incorrect, utilisez **Stereo / Gaze → Recalibrate now**.
 - Si une session 4.3.4 est restée en attente à cause d’une modification valide de **fov_up** ou **fov_down** dans Toolkit, fermez EVO et utilisez **Restaurer la session** depuis la 4.3.5. Les valeurs modifiées sont préservées dans Toolkit ; les curseurs Pulse restent indépendants. Les autres conflits restent signalés.
@@ -31,6 +31,30 @@ Si une version 4.3.1 à 4.3.4 était déjà configurée, il suffit de lancer **l
 - Le pont VR adapté à EVO est privé à la session. Il ne remplace pas la DLL OpenXR installée dans Windows. Voir [les notices et les sources correspondantes](THIRD_PARTY_NOTICES.md).
 
 **Vous ne voulez pas que Pulse change vos graphismes ?** Dans **Paramètres**, couper **Apprentissage automatique**. Les préréglages sont alors suspendus : Pulse lit le profil vidéo du jeu sans le réécrire. Le suivi des FPS reste indépendant.
+
+## Mode Personnalisé : partir d’un préréglage puis l’ajuster dans EVO
+
+1. Dans **Avancé**, choisissez par exemple **Marge de fluidité**, puis lancez EVO depuis Pulse.
+2. Dans les options vidéo d’EVO, modifiez un réglage graphique ou VR et cliquez sur **Appliquer**. Pulse compare les valeurs sauvegardées avec celles envoyées au jeu. Un simple passage dans le menu, une annulation ou des valeurs inchangées ne créent pas de profil.
+3. **Personnalisé** conserve les réglages du profil de départ avec vos modifications : si vous changez uniquement les ombres, la densité et le DLSS restent ceux du lancement. Pulse vérifie aussi le résultat à la fermeture du jeu et sélectionne automatiquement ce mode pour les prochains lancements, même après redémarrage du PC.
+4. Refaites **Appliquer** pour actualiser ce même profil. Pour le quitter, choisissez un autre mode dans **Avancé**. Le dernier profil Personnalisé reste disponible ; une nouvelle modification validée dans un autre préréglage le remplace.
+
+Il existe un seul profil Personnalisé local par utilisateur Windows. Il devient sélectionnable après une modification réelle détectée. Pulse conserve les paramètres graphiques et VR reconnus, pas les identifiants d’écran ni les capacités matérielles. Une limite FPS modifiée dans EVO reste prioritaire ; sinon, la cible de Pulse continue de s’appliquer. Les modules compatibles sont réévalués au lancement. Les réglages F8 et Toolkit sont indépendants du profil vidéo EVO.
+
+Le suivi FPS n’est pas obligatoire. L’apprentissage ne modifie pas le profil Personnalisé. Si vous coupez complètement l’apprentissage dans Paramètres, **Réglages du jeu** reste prioritaire : Pulse ne réécrit pas le profil VR et conserve votre dernier mode pour la réactivation.
+
+## DLSS 5 NR depuis Pulse
+
+Dans **Modules VR**, activez **Cheeky**, **Menu VR et suivi du regard**, puis **DLSS 5 NR · Neural Rendering**. Lancez EVO depuis Pulse. Le choix reste enregistré. Il est désactivé par défaut sur un nouveau PC.
+
+- Fonctionne en **Équilibre**, **Marge de fluidité**, **Netteté prioritaire** et **Hardcore**. NR est suspendu en Quad-view et en FG ×2. En dehors d’Équilibre, Pulse ne charge Cheeky dans ces profils stéréo que lorsque le NR est demandé et disponible.
+- Pulse utilise le NR expérimental de Cheeky en une passe fovéale avant le DLSS SR, et non le NR natif d’EVO. Le style, l’intensité et l’échelle de travail existants sont conservés. Une carte RTX, le DLSS et un module NR signé par NVIDIA sont nécessaires. Pulse ne fournit ni ne remplace les DLL NVIDIA. Le NR peut réduire les FPS.
+- **NR demandé** signifie que Pulse a configuré la session. **NR confirmé** signifie que le journal de Cheeky signale au moins une évaluation Direct3D 12 pour ce lancement. Cela ne garantit pas la cadence ni un suivi oculaire continu. Si le signal manque, vérifiez **F8 → Diagnostics**. L’apprentissage en Équilibre est séparé avec et sans NR.
+- **Réglages du jeu** : Pulse n’écrit pas le profil vidéo. Activez le DLSS et laissez le NR natif et la génération d’images désactivés dans EVO pour éviter les conflits.
+
+## Profil mémorisé
+
+Pulse retrouve le dernier profil valide choisi dans **Avancé**, même après redémarrage du PC. Couper l’apprentissage passe temporairement en **Réglages du jeu** sans effacer ce choix. Le mode **Marge de fluidité** peut afficher **DLSS Équilibré** sur la ligne Rendu : il s’agit du préréglage de mise à l’échelle et non du profil Pulse.
 
 ## Cible FPS et fréquence du casque
 
@@ -66,6 +90,7 @@ Le diagnostic est une estimation, pas une mesure directe du temps GPU. Le lanceu
 | Mode | Usage |
 |---|---|
 | Équilibre adaptatif | Réglages selon le matériel, puis ajustements CPU ou GPU entre les essais éligibles. |
+| Personnalisé | Derniers réglages appliqués dans EVO à partir d’un préréglage, sans réajustement automatique. |
 | Marge de fluidité | Densité réduite pour les scènes lourdes. |
 | Netteté prioritaire | Qualité de mise à l’échelle et détails à distance. |
 | Hardcore | DLAA à pleine densité lorsque le matériel le permet, sinon mise à l’échelle Qualité. La fluidité peut descendre sous la cible. |
@@ -77,6 +102,10 @@ Le casque virtuel Le Dour utilise sa couche avec un cadrage Le Dour nul pour év
 Le suivi mesure les images soumises à OpenXR, pas les images physiques de la dalle. Le couper retire la couche Pulse, la demande de fréquence et la collecte ; le runtime gère alors la fréquence. Aucun ajustement à partir des menus, replays ou images générées. Les réglages, sauvegardes et mesures restent sur le PC dans `%LOCALAPPDATA%\ACE_VR_Kit`. Les rapports peuvent contenir des chemins locaux : ne pas les publier sans les relire.
 
 ## English · Quick start
+
+**Custom rendering mode:** start a preset and apply a graphics or VR change in EVO. Pulse saves one local Custom profile with the original preset’s values plus your edits. It automatically selects Custom on subsequent launches, even after restarting the PC. A later applied change updates that profile. Picking another preset manually keeps Custom available. Opening or canceling settings does not create a profile. FPS monitoring is optional. Learning never retunes Custom. With learning switched off, Pulse continues to leave the EVO profile untouched.
+
+**DLSS 5 NR and profile memory:** In VR modules, turn on Cheeky, VR menu and eye tracking, then DLSS 5 NR. The optional switch is off on new installs. It requests a single foveated Cheeky pass before upscaling on stereo profiles, including Speed, not in Quad-view or FG ×2. NVIDIA-signed NR runtime and active DLSS required. This is not the native EVO NR toggle. FPS may decrease. Pulse distinguishes requested from confirmed processing using this launch’s Cheeky log. It remembers the last valid rendering profile across restarts. Turning off learning temporarily uses the game profile without forgetting the selection.
 
 **Free Roam eye tracking:** Balanced with Cheeky VR uses Full crop search and retains confirmed eye mapping until views or dimensions change. Check F8 → Diagnostics after joining: Eye tracking: Yes, Stereo alignment: OpenXR, Eye mapping: Active. If the scene changes without a change in view dimensions and alignment is wrong, use Stereo / Gaze → Recalibrate now. Valid vertical FOV edits in Toolkit no longer block recovery, including affected 4.3.4 sessions.
 

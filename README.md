@@ -1,7 +1,7 @@
-# ACE VR Pulse 4.3.2
+# ACE VR Pulse 4.3.3
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · Français / English
 
-[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.2/ACE-VR-Pulse-4.3.2-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.2) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
+[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.3/ACE-VR-Pulse-4.3.3-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.3) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
 
 Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cible FPS** suit la fréquence active du casque. Le niveau de performance réel dépend de la scène et du matériel. L’application détecte le CPU, la mémoire, le GPU associé au casque et la résolution recommandée par œil. Elle ne remplace pas les DLL NVIDIA du jeu.
 
@@ -19,7 +19,7 @@ Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cibl
 
 ### Cheeky dans le casque et suivi oculaire
 
-Si la 4.3.1 était déjà configurée, il suffit de lancer **la nouvelle application** depuis le nouveau dossier, sans réinstaller les modules déjà prêts. Dans **Modules VR**, activer **Cheeky** et **Menu VR et suivi du regard**, puis démarrer **Équilibre**. Les modifications prennent effet au prochain lancement.
+Si la 4.3.1 ou la 4.3.2 était déjà configurée, il suffit de lancer **la nouvelle application** depuis le nouveau dossier, sans réinstaller les modules déjà prêts. Dans **Modules VR**, activer **Cheeky** et **Menu VR et suivi du regard**, puis démarrer **Équilibre**. Les modifications prennent effet au prochain lancement.
 
 - Porter le casque et autoriser/calibrer le suivi oculaire dans son logiciel. Vérifier **F8 → Stereo / Gaze → Eye Tracking Ready: Yes** et **Latest alignment: OpenXR**. L’affichage dépend des capacités du casque, des autorisations et du runtime. Un menu visible ne prouve pas à lui seul que le regard est suivi.
 - En Équilibre, EVO synchronise les actions oculaires et Cheeky traite le regard. Le VRS d’EVO reste désactivé pour éviter un double traitement. Le mode VR démarre sans simulation, génération d’images ni rendu neuronal. Avec l’apprentissage désactivé, Pulse ne change pas le fichier VR : activer le suivi oculaire dans les options VR d’EVO si nécessaire.
@@ -38,11 +38,23 @@ Cliquer sur le compteur **Objectif** ou sur **Paramètres → Cible FPS**. Le ch
 - **[Pimax Dream Air](https://www.pimax.com/product/dream-air) : 72 et 90 Hz.** Si un seul mode est exposé, un choix différent est mémorisé et marqué « en attente ». Régler la fréquence dans Pimax Play puis cliquer sur **Actualiser**. En attendant, Pulse suit le mode actif. Sans suivi FPS, Pulse ne demande jamais de changement de fréquence.
 - La densité initiale en stéréo, le graphique, le seuil des images longues et les critères de l’apprentissage tiennent compte de la cible. Une fréquence incohérente ou inconnue ne sert pas à l’apprentissage. Sans apprentissage, les limites du jeu sont également protégées.
 
+## Apprentissage ciblé : choisir un essai représentatif
+
+Dans **Paramètres → Apprentissage automatique**, sélectionnez **Free Roam en ligne**, **Free Roam solo** ou **Circuit** avant le lancement. Sinon, le premier essai valide fixe la référence. L’apprentissage fonctionne en **Équilibre** avec le suivi FPS, y compris avec le menu Cheeky sur le bureau ou dans le casque. Le mode FG ×2 n’est pas utilisé.
+
+1. Pour le Free Roam, choisissez un serveur chargé. Répétez au moins trois minutes au volant dans des conditions comparables : même voiture, parcours, météo, trafic et cible FPS. Évitez les pauses prolongées : le HUD peut aussi être affiché à l’arrêt. Un circuit vide ne permet pas de prédire les FPS sur un serveur chargé.
+2. Quittez le jeu. Pulse présente le bilan ; survolez le diagnostic pour les mesures. Au prochain lancement, un seul palier peut changer. En cas de limite CPU probable, Pulse cible les détails du décor et des voitures, puis la distance de vue et les rétroviseurs, sans baisser la densité. En cas de limite GPU probable, il réduit les reflets et effets volumétriques, puis les ombres et la résolution des rétroviseurs, avant la densité si nécessaire. Les paliers déjà au minimum sont sautés. Une marge stable permet de remonter progressivement la qualité.
+3. Répétez le même test jusqu’à satisfaction. **Garder l’essai et désactiver l’apprentissage** sauvegarde le profil VR puis enregistre une fois dans EVO les réglages 3D et FPS du dernier essai validé pour ce scénario, et non le prochain ajustement. Confirmation requise. L’ancien profil reste sous `%LOCALAPPDATA%\ACE_VR_Kit\pulse\saved-profiles`. Si vous avez modifié le profil entre-temps, la sauvegarde est refusée : refaites un test. **L’interrupteur seul n’écrit rien dans le jeu.**
+
+Les apprentissages sont séparés par scénario, configuration matérielle, cible FPS et variante de Cheeky. **Si vous changez de scénario, sélectionnez-le avant de lancer EVO** : Pulse ne peut pas savoir à l’avance quel serveur vous allez rejoindre. Une session hors scénario ou mélangeant plusieurs catégories ne remplace pas l’essai de référence. La voiture, la météo et la densité du trafic restent à contrôler par le joueur.
+
+Le diagnostic est une estimation, pas une mesure directe du temps GPU. Le lanceur échantillonne les compteurs Windows environ une fois par seconde, en dehors du rendu. Il recoupe les baisses répétées avec le thread EVO le plus chargé, le temps CPU du thread de rendu, l’attente OpenXR et l’utilisation du moteur GPU par EVO et au total. Il ne suffit pas d’un thread à 100 % ni d’une baisse isolée. Aucun réglage à la volée. Au moins 40 secondes hors chargements sont nécessaires ; une hausse de qualité exige au moins 180 secondes avec marge. Les données ambiguës, les mesures manquantes, les changements de fréquence, les replays et les modifications de réglages détectées ne provoquent pas de baisse automatique.
+
 ## Modes de rendu
 
 | Mode | Usage |
 |---|---|
-| Équilibre adaptatif | Réglages selon le matériel et adaptation de la densité entre les sessions éligibles. |
+| Équilibre adaptatif | Réglages selon le matériel, puis ajustements CPU ou GPU entre les essais éligibles. |
 | Marge de fluidité | Densité réduite pour les scènes lourdes. |
 | Netteté prioritaire | Qualité de mise à l’échelle et détails à distance. |
 | Hardcore | DLAA à pleine densité lorsque le matériel le permet, sinon mise à l’échelle Qualité. La fluidité peut descendre sous la cible. |
@@ -54,6 +66,8 @@ Le casque virtuel Le Dour utilise sa couche avec un cadrage Le Dour nul pour év
 Le suivi mesure les images soumises à OpenXR, pas les images physiques de la dalle. Le couper retire la couche Pulse, la demande de fréquence et la collecte ; le runtime gère alors la fréquence. Aucun ajustement à partir des menus, replays ou images générées. Les réglages, sauvegardes et mesures restent sur le PC dans `%LOCALAPPDATA%\ACE_VR_Kit`. Les rapports peuvent contenir des chemins locaux : ne pas les publier sans les relire.
 
 ## English · Quick start
+
+**Targeted learning:** choose Online Free Roam, Solo Free Roam or Track in Settings before launch. The first valid test sets the reference if you have not selected one. Balanced now learns with Cheeky (VR and desktop menus, not FG ×2). Keep the same car, route, weather and traffic for each three-minute test; use a busy server for online Free Roam. Select the matching scenario when switching: Pulse cannot predict which server you will join. Measurements and adjustments are separate. A likely CPU limit affects scene detail and visibility settings, not density; a likely GPU limit reduces reflections and shadows before resolution. Ambiguous results are held. When satisfied, use **Keep this test and turn learning off** to back up your profile and apply the last tested 3D/FPS settings once, not the next proposal. Simply switching learning off never writes game settings.
 
 Download the **Windows x64 ZIP** above, verify it and extract the entire folder outside the game directory. Start Steam, enable your headset’s OpenXR runtime, close EVO, then run **ACE-VR-Pulse.exe** as a normal user. Select **Paramètres → English**. With EVO closed, choose **VR modules → Set up this PC**, then approve the Windows prompt. The archive includes the module installers. Use **Launch EVO in VR** in Balanced. If asked, initialize VR once and exit the game at its menu first. **Ctrl + F2** opens Toolkit in the headset. **F8** opens Cheeky with the EVO desktop window focused. Under **VR modules**, enable **Cheeky** and **VR menu and eye tracking**. In Balanced, the session-local bridge also submits the menu to the headset. Check **Stereo / Gaze → Eye Tracking Ready: Yes**. Authorize and calibrate eye tracking in your headset software. If using in-game settings, enable gaze in EVO as well. Turn off the VR toggle for desktop-only F8. Keep Pulse open until the game exits. Use **Restore session** after an interrupted launch.
 

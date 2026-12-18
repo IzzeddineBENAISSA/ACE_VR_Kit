@@ -1,15 +1,15 @@
-# ACE VR Pulse 4.3.2 · Vérification / Verification
+# ACE VR Pulse 4.3.3 · Vérification / Verification
 
-**ZIP Windows x64** · `ACE-VR-Pulse-4.3.2-win-x64.zip` · **43 484 502 octets**
+**ZIP Windows x64** · `ACE-VR-Pulse-4.3.3-win-x64.zip` · **43 497 628 octets**
 
-SHA-256 : `bd24f57f26e1976810822d970526fa3d69ce0207c14847bf48e7d7d46172463a`
+SHA-256 : `f5edf9ba2daa0eed321b14a707b4cbcb86bb9a13b9bcb1acbb0be55648798792`
 
 Empreinte SHA-256 de la clé publique RSA (DER SubjectPublicKeyInfo) :
 `5139637f6e8b416abb0c66cfba0e56650953d15dfc29e3874ce8556f52467296`
 
 ## Avant de lancer
 
-Depuis la [publication officielle](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.2), télécharger dans le même dossier le ZIP Windows, `SHA256SUMS.txt` et `SHA256SUMS.txt.sig`. Prendre le [vérificateur PowerShell](Verify-Pulse.ps1) depuis le dépôt officiel, pas depuis une archive non vérifiée. Le script est lisible, ne télécharge rien et contient la clé publique.
+Depuis la [publication officielle](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.3), télécharger dans le même dossier le ZIP Windows, `SHA256SUMS.txt` et `SHA256SUMS.txt.sig`. Prendre le [vérificateur PowerShell](Verify-Pulse.ps1) depuis le dépôt officiel, pas depuis une archive non vérifiée. Le script est lisible, ne télécharge rien et contient la clé publique.
 
 ```powershell
 .\Verify-Pulse.ps1 -Folder .
@@ -18,7 +18,7 @@ Depuis la [publication officielle](https://github.com/IzzeddineBENAISSA/ACE_VR_K
 Si l’exécution des scripts est restreinte, **ne pas désactiver la protection Windows**. Contrôle simple de l’empreinte à comparer à celle de cette page :
 
 ```powershell
-Get-FileHash -LiteralPath .\ACE-VR-Pulse-4.3.2-win-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\ACE-VR-Pulse-4.3.3-win-x64.zip -Algorithm SHA256
 ```
 
 Alternative avec OpenSSL et la [clé publique](Pulse-public.pem) :
@@ -35,7 +35,7 @@ Vérifier ensuite que l’empreinte du ZIP correspond à celle du fichier signé
 - À chaque démarrage, l’application compare le manifeste externe au manifeste intégré, puis vérifie la taille et l’empreinte des fichiers attendus. La signature du ZIP sert à vérifier également le lanceur. Ces contrôles ne protègent pas contre le remplacement simultané de toutes les références de confiance.
 - L’archive est créée à partir d’une liste de fichiers sélectionnés. Elle ne contient ni profils de joueurs, ni sauvegardes, export de registre, capture de test, journal, historique d’apprentissage, clé privée, identifiant Steam, fichiers du jeu ou DLL NVIDIA de remplacement. Le modèle Cheeky n’embarque pas la calibration apprise du poste de préparation.
 - Les modules optionnels et leurs licences sont décrits dans [les notices](THIRD_PARTY_NOTICES.md). Les outils historiques ne sont pas un moyen de contourner le contrôle de version.
-- Version précédente : [4.3.1](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.1). Extraire la 4.3.2 dans un dossier neuf.
+- Version précédente : [4.3.2](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.2). Extraire la 4.3.3 dans un dossier neuf.
 
 ## English
 

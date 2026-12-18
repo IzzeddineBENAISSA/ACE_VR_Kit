@@ -1,7 +1,7 @@
-# ACE VR Pulse 4.3.7
+# ACE VR Pulse 4.3.9
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · Français / English
 
-[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.7/ACE-VR-Pulse-4.3.7-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.7) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
+[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.9/ACE-VR-Pulse-4.3.9-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.9) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
 
 Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cible FPS** suit la fréquence active du casque. Le niveau de performance réel dépend de la scène et du matériel. L’application détecte le CPU, la mémoire, le GPU associé au casque et la résolution recommandée par œil. Elle ne remplace pas les DLL NVIDIA du jeu.
 
@@ -19,10 +19,11 @@ Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cibl
 
 ### Cheeky dans le casque et suivi oculaire
 
-Si une version 4.3.1 à 4.3.6 était déjà configurée, il suffit de lancer **la nouvelle application** depuis le nouveau dossier, sans réinstaller les modules déjà prêts. Dans **Modules VR**, activer **Cheeky** et **Menu VR et suivi du regard**, puis démarrer **Équilibre**. Les modifications prennent effet au prochain lancement.
+Si une version 4.3.1 à 4.3.8 était déjà configurée, il suffit de lancer **la nouvelle application** depuis le nouveau dossier, sans réinstaller les modules déjà prêts. Dans **Modules VR**, activer **Cheeky** et **Menu VR et suivi du regard**, puis démarrer **Équilibre**. Les modifications prennent effet au prochain lancement.
 
 - Porter le casque et autoriser/calibrer le suivi oculaire dans son logiciel. Vérifier **F8 → Stereo / Gaze → Eye Tracking Ready: Yes** et **Latest alignment: OpenXR**. L’affichage dépend des capacités du casque, des autorisations et du runtime. Un menu visible ne prouve pas à lui seul que le regard est suivi.
 - En Équilibre, EVO synchronise les actions oculaires et Cheeky traite le regard. Le VRS d’EVO reste désactivé pour éviter un double traitement. Le mode VR démarre sans simulation ni génération d’images. Le NR est optionnel. Avec l’apprentissage désactivé, Pulse ne change pas le fichier VR : activer le suivi oculaire dans les options VR d’EVO si nécessaire.
+- **Correctif 4.3.8** : certains profils Personnalisé créés sans Cheeky gardaient la transmission du regard coupée, même après activation du NR. Dans une session gérée avec Cheeky VR, Pulse réactive temporairement cette transmission sans réactiver le VRS natif. Cette activation temporaire ne remplace pas la préférence de regard enregistrée lorsque vous modifiez un autre réglage graphique. Si l’apprentissage est désactivé, le mode Réglages du jeu reste en lecture seule : vérifiez le suivi oculaire dans EVO.
 - **Depuis la 4.3.5** : en Équilibre avec Cheeky VR, Pulse utilise **Full crop search** et **Only on view or dimension changes**. Cheeky recherche la correspondance des deux images et conserve la calibration confirmée tant que les vues ne changent pas. Les préférences précédentes sont restaurées à la sortie.
 - Après avoir rejoint le Free Roam, ouvrez **F8 → Diagnostics**. Vérifiez **Eye tracking: Yes**, **Stereo alignment: OpenXR** et **Eye mapping: Active**. Un signal de regard valide ne suffit pas si l’association des images est bloquée. Si le cadrage change en jeu sans que les dimensions changent et que l’alignement est incorrect, utilisez **Stereo / Gaze → Recalibrate now**.
 - Si une session 4.3.4 est restée en attente à cause d’une modification valide de **fov_up** ou **fov_down** dans Toolkit, fermez EVO et utilisez **Restaurer la session** depuis la 4.3.5. Les valeurs modifiées sont préservées dans Toolkit ; les curseurs Pulse restent indépendants. Les autres conflits restent signalés.
@@ -42,6 +43,12 @@ Si une version 4.3.1 à 4.3.6 était déjà configurée, il suffit de lancer **l
 Il existe un seul profil Personnalisé local par utilisateur Windows. Il devient sélectionnable après une modification réelle détectée. Pulse conserve les paramètres graphiques et VR reconnus, pas les identifiants d’écran ni les capacités matérielles. Une limite FPS modifiée dans EVO reste prioritaire ; sinon, la cible de Pulse continue de s’appliquer. Les modules compatibles sont réévalués au lancement. Les réglages F8 et Toolkit sont indépendants du profil vidéo EVO.
 
 Le suivi FPS n’est pas obligatoire. L’apprentissage ne modifie pas le profil Personnalisé. Si vous coupez complètement l’apprentissage dans Paramètres, **Réglages du jeu** reste prioritaire : Pulse ne réécrit pas le profil VR et conserve votre dernier mode pour la réactivation.
+
+## OBS · OpenXR Mirror Capture
+
+Pour les profils VR stéréo, Pulse conserve automatiquement la couche OpenXR Mirror d’OBS si elle est installée et activée dans Windows. Elle est chargée en un seul exemplaire avant Toolkit, Le Dour et Cheeky. Lancer OBS avant EVO n’est pas obligatoire. Après une mise à jour de Pulse, **relancez EVO depuis la nouvelle version** : la liste des couches est fixée à la création de la session OpenXR.
+
+Utilisez la source **OpenXR Mirror Capture** dans OBS. Pulse ne fournit pas le [plugin OBS Mirror](https://github.com/Jabbah/OpenXR-Layer-OBSMirror), ne modifie pas les scènes et ne démarre ni diffusion ni enregistrement. La configuration Windows, les désactivations explicites et le mode Quad-view restent respectés. La compatibilité de la capture a été vérifiée en stéréo, pas en Quad-view.
 
 ## DLSS 5 NR depuis Pulse
 
@@ -102,6 +109,10 @@ Le casque virtuel Le Dour utilise sa couche avec un cadrage Le Dour nul pour év
 Le suivi mesure les images soumises à OpenXR, pas les images physiques de la dalle. Le couper retire la couche Pulse, la demande de fréquence et la collecte ; le runtime gère alors la fréquence. Aucun ajustement à partir des menus, replays ou images générées. Les réglages, sauvegardes et mesures restent sur le PC dans `%LOCALAPPDATA%\ACE_VR_Kit`. Les rapports peuvent contenir des chemins locaux : ne pas les publier sans les relire.
 
 ## English · Quick start
+
+**OBS:** Pulse now keeps the installed and enabled OpenXR Mirror Capture layer in stereo VR launches. Restart EVO from this version, then use the existing OpenXR Mirror Capture source in OBS. This does not install plugins or change OBS scenes, recording or streaming settings. The mirror is not forced into quad views.
+
+**Custom + eye tracking:** with Cheeky VR, Pulse temporarily enables EVO’s gaze action for a Custom preset captured without gaze. It does not turn native VRS back on or replace the saved preference. In protected mode, your in-game settings are still read-only.
 
 **Custom rendering mode:** start a preset and apply a graphics or VR change in EVO. Pulse saves one local Custom profile with the original preset’s values plus your edits. It automatically selects Custom on subsequent launches, even after restarting the PC. A later applied change updates that profile. Picking another preset manually keeps Custom available. Opening or canceling settings does not create a profile. FPS monitoring is optional. Learning never retunes Custom. With learning switched off, Pulse continues to leave the EVO profile untouched.
 

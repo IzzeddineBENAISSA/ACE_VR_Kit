@@ -1,10 +1,8 @@
-# Composants tiers
+# ACE VR Pulse 4.3.0 — Third-party notices
 
-Les scripts du kit coordonnent des composants indépendants. Leurs licences ne sont pas remplacées par une licence générale de ce dépôt.
+The Windows archive bundles separate components under their own licenses. The Pulse notice does not replace those licenses. The paths below refer to the extracted Windows package.
 
-- Cheeky Foveated DLSS 0.5.5 : [sources de la version](https://github.com/ClarkCheekyKent/CheekyFoveatedDLSS/tree/v0.5.5), [licence GPLv3](licenses/Cheeky-GPL-3.0.txt).
-- OpenXR Toolkit 1.3.2 : [sources de la version](https://github.com/mbucchia/OpenXR-Toolkit/tree/1.3.2), [licence originale](licenses/OpenXR-Toolkit-LICENSE.txt). La DLL PrimaShock fournie dans le kit est un composant distinct de la DLL du MSI original.
-- QuadView : [sources, patch et notices](8_QuadView/README.md), licence PolyForm Noncommercial et licences MinHook/OpenXR incluses.
-- Les installateurs Visual C++, Le Dour et les DLL NVIDIA conservent leurs licences et notices respectives. Les binaires distribués dans cette Release sont les fichiers inchangés du kit de référence, identifiés dans SHA256.txt.
-
-Le code source tiers demeure distinct des scripts de coordination du kit.
+- **Khronos OpenXR** — [Windows loader 1.1.65](https://github.com/KhronosGroup/OpenXR-SDK-Source/releases/tag/release-1.1.65) for the diagnostic process, plus OpenXR headers used to build the diagnostic tool and session layer. Copyright The Khronos Group Inc. See `9_Pulse/probe/OpenXR-Apache-2.0.txt` and `9_Pulse/sdk/OpenXR-MIT.txt`. The loader is not installed system-wide.
+- **Cheeky Foveated DLSS 0.7.0** — separate, optional software, [upstream release](https://github.com/ClarkCheekyKent/CheekyFoveatedDLSS/releases/tag/v0.7.0). The Windows package includes unchanged DXGI, Host, Runtime, manifest and OpenXR setup files from the TEST-SIGNED standalone release. The starter INI omits machine-specific eye calibration. GPLv3 and additional notices for Dear ImGui, MinHook, NVIDIA Optical Flow, OpenVR and Vulkan headers are in `1_Cheeky/licenses/`. [Corresponding upstream source archive](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.0/CheekyFoveatedDLSS-v0.7.0-upstream-source.zip). The experimental module is not installed by starting Pulse.
+- **Sim-QVFR / legacy QuadView** — [upstream](https://github.com/Williem3/Sim-QVFR/tree/1c85a96296191e4ed5a06bb8a68f4cce9c67eb3e), PolyForm Noncommercial 1.0.0. Included separately for historical compatibility. See `8_QuadView/LICENSE.md`, `8_QuadView/source.patch`, `8_QuadView/README.md`, `8_QuadView/THIRD_PARTY_NOTICES.md` and accompanying notices. The legacy patch is build-gated and is not the native EVO quad-view mode.
+- **Optional integrations, not installed by this archive** — [OpenXR Toolkit](https://github.com/mbucchia/OpenXR-Toolkit), PrimaShock variant, [Le Dour](https://github.com/mledour/OpenXR-Layer-crop-fov) (configuration templates only), Steam, NVIDIA DLSS and Assetto Corsa EVO. Obtain runtime software from its respective publisher. The archive does not include the game, its executable, the user's profiles, or NVIDIA DLSS replacement DLLs.

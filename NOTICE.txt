@@ -1,0 +1,13 @@
+ACE VR Pulse 4.3.0 — By iYORIII Dz
+Copyright © 2026 iYORIII Dz. Tous droits réservés sur les éléments originaux de Pulse.
+All rights reserved in the original Pulse components.
+
+La publication du paquet permet son téléchargement et son exécution. Elle ne place
+pas les éléments originaux de Pulse dans le domaine public et ne transfère pas les
+droits sur les composants tiers. Les licences et autorisations préexistantes des
+tiers restent applicables, y compris les droits de modification et redistribution
+qu'elles accordent. Voir THIRD_PARTY_NOTICES.md.
+
+The public package is provided for download and use. This notice does not replace
+or restrict any rights granted by the licenses of the separate third-party works.
+See THIRD_PARTY_NOTICES.md. No affiliation with the publishers of the game or hardware.

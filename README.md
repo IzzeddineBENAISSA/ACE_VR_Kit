@@ -1,7 +1,7 @@
-# ACE VR Pulse 4.3.4
+# ACE VR Pulse 4.3.5
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · Français / English
 
-[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.4/ACE-VR-Pulse-4.3.4-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.4) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
+[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.5/ACE-VR-Pulse-4.3.5-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.5) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
 
 Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cible FPS** suit la fréquence active du casque. Le niveau de performance réel dépend de la scène et du matériel. L’application détecte le CPU, la mémoire, le GPU associé au casque et la résolution recommandée par œil. Elle ne remplace pas les DLL NVIDIA du jeu.
 
@@ -19,10 +19,13 @@ Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cibl
 
 ### Cheeky dans le casque et suivi oculaire
 
-Si une version 4.3.1 à 4.3.3 était déjà configurée, il suffit de lancer **la nouvelle application** depuis le nouveau dossier, sans réinstaller les modules déjà prêts. Dans **Modules VR**, activer **Cheeky** et **Menu VR et suivi du regard**, puis démarrer **Équilibre**. Les modifications prennent effet au prochain lancement.
+Si une version 4.3.1 à 4.3.4 était déjà configurée, il suffit de lancer **la nouvelle application** depuis le nouveau dossier, sans réinstaller les modules déjà prêts. Dans **Modules VR**, activer **Cheeky** et **Menu VR et suivi du regard**, puis démarrer **Équilibre**. Les modifications prennent effet au prochain lancement.
 
 - Porter le casque et autoriser/calibrer le suivi oculaire dans son logiciel. Vérifier **F8 → Stereo / Gaze → Eye Tracking Ready: Yes** et **Latest alignment: OpenXR**. L’affichage dépend des capacités du casque, des autorisations et du runtime. Un menu visible ne prouve pas à lui seul que le regard est suivi.
 - En Équilibre, EVO synchronise les actions oculaires et Cheeky traite le regard. Le VRS d’EVO reste désactivé pour éviter un double traitement. Le mode VR démarre sans simulation, génération d’images ni rendu neuronal. Avec l’apprentissage désactivé, Pulse ne change pas le fichier VR : activer le suivi oculaire dans les options VR d’EVO si nécessaire.
+- **Depuis la 4.3.5** : en Équilibre avec Cheeky VR, Pulse utilise **Full crop search** et **Only on view or dimension changes**. Cheeky recherche la correspondance des deux images et conserve la calibration confirmée tant que les vues ne changent pas. Les préférences précédentes sont restaurées à la sortie.
+- Après avoir rejoint le Free Roam, ouvrez **F8 → Diagnostics**. Vérifiez **Eye tracking: Yes**, **Stereo alignment: OpenXR** et **Eye mapping: Active**. Un signal de regard valide ne suffit pas si l’association des images est bloquée. Si le cadrage change en jeu sans que les dimensions changent et que l’alignement est incorrect, utilisez **Stereo / Gaze → Recalibrate now**.
+- Si une session 4.3.4 est restée en attente à cause d’une modification valide de **fov_up** ou **fov_down** dans Toolkit, fermez EVO et utilisez **Restaurer la session** depuis la 4.3.5. Les valeurs modifiées sont préservées dans Toolkit ; les curseurs Pulse restent indépendants. Les autres conflits restent signalés.
 - Pulse signale la réception d’un premier échantillon valide et la soumission du menu. Ces événements ne garantissent pas la continuité du suivi. Le fichier d’état de Pulse ne contient pas de coordonnées du regard.
 - Pour conserver F8 sur le bureau seul, désactiver **Menu VR et suivi du regard**. La couche Cheeky est alors absente, et « OpenXR layer not loaded » est attendu. Le mode FG ×2 reste indépendant et expérimental.
 - Le pont VR adapté à EVO est privé à la session. Il ne remplace pas la DLL OpenXR installée dans Windows. Voir [les notices et les sources correspondantes](THIRD_PARTY_NOTICES.md).
@@ -74,6 +77,8 @@ Le casque virtuel Le Dour utilise sa couche avec un cadrage Le Dour nul pour év
 Le suivi mesure les images soumises à OpenXR, pas les images physiques de la dalle. Le couper retire la couche Pulse, la demande de fréquence et la collecte ; le runtime gère alors la fréquence. Aucun ajustement à partir des menus, replays ou images générées. Les réglages, sauvegardes et mesures restent sur le PC dans `%LOCALAPPDATA%\ACE_VR_Kit`. Les rapports peuvent contenir des chemins locaux : ne pas les publier sans les relire.
 
 ## English · Quick start
+
+**Free Roam eye tracking:** Balanced with Cheeky VR uses Full crop search and retains confirmed eye mapping until views or dimensions change. Check F8 → Diagnostics after joining: Eye tracking: Yes, Stereo alignment: OpenXR, Eye mapping: Active. If the scene changes without a change in view dimensions and alignment is wrong, use Stereo / Gaze → Recalibrate now. Valid vertical FOV edits in Toolkit no longer block recovery, including affected 4.3.4 sessions.
 
 **Vertical crop:** in Balanced, the Top and Bottom sliders under the Le Dour helmet switch remain available with the visor on or off. Each percentage is the amount removed above or below the horizon. Set both to 0% for an uncropped vertical view; Reset restores the original framing. The choice is saved per headset/runtime. Toolkit applies it on the next launch; shared Le Dour settings stay unchanged.
 

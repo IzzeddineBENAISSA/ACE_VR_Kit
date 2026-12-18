@@ -1,2 +1,2 @@
-57c7d4879028f274a5e7f01700d8b86cc85969b410c14f8fc842fab09c2e9d23  ACE-VR-Pulse-4.3.0-win-x64.zip
+14415537fcd1b2e3ec665c903ed7a92f93e79ec2f64988f1c81452a4fb235717  ACE-VR-Pulse-4.3.1-win-x64.zip
 871a2e9df7b86976268370a89dfac462a3ef31c56f63c75b2d1b062bbacca8aa  CheekyFoveatedDLSS-v0.7.0-upstream-source.zip

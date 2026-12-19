@@ -1,7 +1,7 @@
-# ACE VR Pulse 4.3.9
+# ACE VR Pulse 4.3.10
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · Français / English
 
-[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.9/ACE-VR-Pulse-4.3.9-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.9) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
+[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.10/ACE-VR-Pulse-4.3.10-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.10) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/v4.3.10/PUBLICATION.md)
 
 Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cible FPS** suit la fréquence active du casque. Le niveau de performance réel dépend de la scène et du matériel. L’application détecte le CPU, la mémoire, le GPU associé au casque et la résolution recommandée par œil. Elle ne remplace pas les DLL NVIDIA du jeu.
 
@@ -49,6 +49,15 @@ Le suivi FPS n’est pas obligatoire. L’apprentissage ne modifie pas le profil
 Pour les profils VR stéréo, Pulse conserve automatiquement la couche OpenXR Mirror d’OBS si elle est installée et activée dans Windows. Elle est chargée en un seul exemplaire avant Toolkit, Le Dour et Cheeky. Lancer OBS avant EVO n’est pas obligatoire. Après une mise à jour de Pulse, **relancez EVO depuis la nouvelle version** : la liste des couches est fixée à la création de la session OpenXR.
 
 Utilisez la source **OpenXR Mirror Capture** dans OBS. Pulse ne fournit pas le [plugin OBS Mirror](https://github.com/Jabbah/OpenXR-Layer-OBSMirror), ne modifie pas les scènes et ne démarre ni diffusion ni enregistrement. La configuration Windows, les désactivations explicites et le mode Quad-view restent respectés. La compatibilité de la capture a été vérifiée en stéréo, pas en Quad-view.
+
+## Réglages 3D par profil · 4.3.10
+
+Dans **Avancé → Réglages 3D**, choisissez les effets volumétriques, le voile lumineux (Veil), la distance des rétroviseurs et la qualité du sol. Le panneau affiche les valeurs prévues au lancement, pas une mesure de FPS. Les choix sont conservés séparément pour chaque mode.
+
+- **Profil** garde la valeur du mode ou du jeu. Tous les choix sont sur Profil par défaut.
+- **Enregistrer** conserve vos choix pour le prochain lancement géré. Les valeurs explicites passent après le calcul du profil et de l’apprentissage. **Tout sur Profil**, puis **Enregistrer**, supprime les quatre dérogations du mode sélectionné.
+- Si vous appliquez de nouveaux réglages dans EVO, le nouveau profil Personnalisé reprend les valeurs effectives. Il ne réapplique pas les anciennes dérogations du précédent profil Personnalisé.
+- Le mode **Réglages du jeu** reste en lecture seule. Pas de modification du programme ou des archives d’EVO. Aucune installation d’ACEVO Community Patches et aucun changement des collisions.
 
 ## DLSS 5 NR depuis Pulse
 
@@ -111,6 +120,8 @@ Le suivi mesure les images soumises à OpenXR, pas les images physiques de la da
 ## English · Quick start
 
 **OBS:** Pulse now keeps the installed and enabled OpenXR Mirror Capture layer in stereo VR launches. Restart EVO from this version, then use the existing OpenXR Mirror Capture source in OBS. This does not install plugins or change OBS scenes, recording or streaming settings. The mirror is not forced into quad views.
+
+**Per-profile 3D settings:** Advanced → 3D settings offers per-mode Volumetrics, Veil, Mirror view distance and Ground quality controls. Profile preserves the original value. Save applies your choices at the next managed launch. Use profile for all → Save clears this mode’s overrides. The protected game-settings mode remains read-only. No executable, game assets or collision settings are patched.
 
 **Custom + eye tracking:** with Cheeky VR, Pulse temporarily enables EVO’s gaze action for a Custom preset captured without gaze. It does not turn native VRS back on or replace the saved preference. In protected mode, your in-game settings are still read-only.
 

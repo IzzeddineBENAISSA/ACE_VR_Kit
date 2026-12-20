@@ -1,6 +1,6 @@
-# Ton premier profil VR · Pulse 4.3.17
+# Ton premier profil VR · Pulse 4.3.19
 
-[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.17/ACE-VR-Pulse-4.3.17-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
+[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.19/ACE-VR-Pulse-4.3.19-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
 
 **Commence en Équilibre adaptatif. Teste sur ton parcours habituel. Garde le réglage que tu as essayé, pas une proposition encore jamais testée.**
 
@@ -22,6 +22,12 @@ Avec une RTX compatible, active **Cheeky** et **Menu VR et suivi du regard** si 
 
 ![Modules VR : bouton Préparer ce PC en bas, Cheeky activé et NR désactivé](images/modules-fr.png)
 
+### Recadrage dans tous les modes
+
+Les curseurs **Haut** et **Bas** sont partagés entre les modes pour ce casque et ce runtime, avec ou sans visière. En Quad-view, en FG ×2 ou sans Toolkit, tu peux les régler pour le prochain lancement stéréo compatible. S’ils sont grisés, réveille le casque et clique sur **Actualiser**.
+
+Si Pulse propose de réparer Le Dour, lis le message avant de confirmer. Si **DLSS 5 NR** reste indisponible, regarde la raison dans **Modules VR**. Il faut une RTX compatible, le DLSS actif, Cheeky VR et un module NR signé par NVIDIA. Désactive la génération d’images et le NR natifs dans EVO. Pulse suspend le VRS natif en conflit uniquement pour la session Personnalisé gérée.
+
 ## 3. Choisir le profil de départ
 
 Dans **Avancé**, sélectionne **Équilibre adaptatif**. Laisse les **Réglages 3D** sur **Profil**. Sur l’accueil, garde le **Suivi des FPS** activé.
@@ -30,7 +36,7 @@ Si la fluidité passe avant les détails, essaie **Marge de fluidité**. Pour mi
 
 ![Avancé : Équilibre adaptatif sélectionné dans les modes de rendu](images/profiles-fr.png)
 
-*Note pour la 4.3.17 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
+*Note pour la 4.3.19 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
 
 ## 4. Régler la cible et rouler
 

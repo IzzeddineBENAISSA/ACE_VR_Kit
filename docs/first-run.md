@@ -1,6 +1,6 @@
-# Your first VR profile · Pulse 4.3.17
+# Your first VR profile · Pulse 4.3.19
 
-[Français](premier-lancement.md) · [Download for Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.17/ACE-VR-Pulse-4.3.17-win-x64.zip) · [Verify the ZIP](../PUBLICATION.md)
+[Français](premier-lancement.md) · [Download for Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.19/ACE-VR-Pulse-4.3.19-win-x64.zip) · [Verify the ZIP](../PUBLICATION.md)
 
 **Start with Adaptive balance. Test where you actually drive. Keep the settings you tested, not a suggestion you haven't tried.**
 
@@ -22,6 +22,12 @@ On a compatible RTX setup, enable **Cheeky** and **VR menu and eye tracking** if
 
 ![VR modules: setup button at the bottom, Cheeky on and NR off](images/modules-en.png)
 
+### Framing in every mode
+
+**Top** and **Bottom** are shared across modes for this headset and runtime. They work with or without the visor. In native quad views, FG ×2 or with Toolkit off, you can still adjust them for the next compatible stereo launch. If they are disabled, wake the headset and click **Refresh**.
+
+If Pulse offers to repair Le Dour, review the prompt before accepting. If **DLSS 5 NR** stays unavailable, check the message in **VR modules**. You need a compatible RTX setup, active DLSS, Cheeky VR and a signed NVIDIA NR runtime. Disable native frame generation and native NR in EVO. Pulse pauses conflicting native VRS only for the managed Custom session.
+
 ## 3. Choose a starting point
 
 Under **Advanced**, choose **Adaptive balance**. Leave **3D settings** on **Profile**. Keep **FPS monitoring** on in the main window.
@@ -30,7 +36,7 @@ If you prefer smoother driving over detail, try **Performance first**. For sharp
 
 ![Advanced: Adaptive balance selected above the other rendering modes](images/profiles-en.png)
 
-*4.3.17 display note: the Hardcore description still says “no learning”. The mode does learn, with smaller changes that prioritize quality.*
+*4.3.19 display note: the Hardcore description still says “no learning”. The mode does learn, with smaller changes that prioritize quality.*
 
 ## 4. Set the target and drive
 

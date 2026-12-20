@@ -1,8 +1,8 @@
-# ACE VR Pulse 4.3.17
+# ACE VR Pulse 4.3.19
 
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · English / [Français](README.fr.md)
 
-[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.17/ACE-VR-Pulse-4.3.17-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.17) · [Verify your download](PUBLICATION.md)
+[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.19/ACE-VR-Pulse-4.3.19-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.19) · [Verify your download](PUBLICATION.md)
 
 Pulse prepares OpenXR sessions for Assetto Corsa EVO. It detects your CPU, GPU, memory and headset resolution, then suggests a rendering profile and a frame rate target. By default, the target follows the active headset refresh rate. Actual performance depends on your hardware, settings and the scene.
 
@@ -55,13 +55,15 @@ Monitoring counts OpenXR submissions, not physical display refreshes. Turning mo
 - Cheeky and VR gaze work without DLSS 5 NR on compatible stereo presets, including Custom. Native quad views and frame generation are separate modes.
 - Authorize and calibrate eye tracking in your headset software. Check **Stereo / Gaze → Eye Tracking Ready: Yes**. In protected mode, also enable gaze in EVO.
 
+**Upgrading an older setup:** If Le Dour is installed but its EVO configuration is inactive, turn on the visor and review the repair prompt. Confirming backs up an existing configuration and clears Le Dour’s own crop to avoid double cropping. With Cheeky VR on in compatible Custom sessions, Pulse temporarily suspends native VRS without overwriting the saved setting.
+
 **Custom + eye tracking:** with Cheeky VR, Pulse temporarily enables EVO’s gaze action for a Custom preset captured without gaze. It does not turn native VRS back on or replace the saved preference. In protected mode, your in-game settings are still read-only.
 
 **Free Roam eye tracking:** Adaptive balance with Cheeky VR uses Full crop search and retains confirmed eye mapping until views or dimensions change. Check F8 → Diagnostics after joining: Eye tracking: Yes, Stereo alignment: OpenXR, Eye mapping: Active. If the scene changes without a change in view dimensions and alignment is wrong, use Stereo / Gaze → Recalibrate now. Valid vertical FOV edits in Toolkit no longer block recovery, including affected 4.3.4 sessions.
 
 **DLSS 5 NR and profile memory:** In VR modules, turn on Cheeky, VR menu and eye tracking, then DLSS 5 NR. The optional switch is off on new installs. It requests a single foveated Cheeky pass before upscaling on stereo profiles, including Performance first, not in Quad-view or FG ×2. NVIDIA-signed NR runtime and active DLSS required. This is not the native EVO NR toggle. FPS may decrease. Pulse distinguishes requested from confirmed processing using this launch’s Cheeky log. It remembers the last valid rendering profile across restarts. Turning off learning temporarily uses the game profile without forgetting the selection.
 
-**Vertical crop:** in Adaptive balance, the Top and Bottom sliders under the Le Dour helmet switch remain available with the visor on or off. Each percentage is the amount removed above or below the horizon. Set both to 0% for an uncropped vertical view; Reset restores the original framing. The choice is saved per headset/runtime. Toolkit applies it on the next launch; shared Le Dour settings stay unchanged.
+**Vertical crop:** Top and Bottom are visible in every mode, even with the visor off. Values are shared across modes for each headset and runtime. In native quad views, FG ×2 or without Toolkit, Pulse saves changes but suspends cropping until a compatible stereo launch. Wake the headset and refresh if measurement is missing. Set both to 0% for no vertical crop; Reset returns to the original framing.
 
 **OBS:** Pulse now keeps the installed and enabled OpenXR Mirror Capture layer in stereo VR launches. Restart EVO from this version, then use the existing OpenXR Mirror Capture source in OBS. This does not install plugins or change OBS scenes, recording or streaming settings. The mirror is not forced into quad views.
 

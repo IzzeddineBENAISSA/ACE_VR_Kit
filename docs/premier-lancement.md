@@ -4,7 +4,7 @@
 
 **Commence en Équilibre adaptatif. Teste sur ton parcours habituel. Garde le réglage que tu as essayé, pas une proposition encore jamais testée.**
 
-Les captures montrent un Dream Air à 72 Hz. Ton casque peut avoir une autre fréquence. Ne recopie pas les valeurs de densité ou de recadrage des exemples.
+Les captures utilisent un matériel simulé pour illustrer les commandes. Garde **Auto** et vérifie la fréquence signalée par ton casque. Les FPS, la densité et le recadrage des exemples ne sont pas des valeurs à recopier.
 
 ## 1. Démarrer Pulse
 
@@ -62,7 +62,7 @@ Dans **Paramètres**, survole le bloc d’apprentissage **ⓘ**. Tu verras les s
 
 ### En cas de problème
 
-- **Hz non lus :** ouvre le logiciel du casque, réveille le casque, reviens dans Pulse puis clique sur **Actualiser**. Pour le Dream Air, change les 72/90 Hz dans Pimax Play si nécessaire.
+- **Hz non lus :** ouvre le logiciel du casque, réveille le casque, reviens dans Pulse puis clique sur **Actualiser**. Si nécessaire, sélectionne une fréquence prise en charge dans le logiciel de ton casque.
 - **Menu Cheeky absent :** clique dans la fenêtre EVO sur le bureau puis appuie sur **F8**. Vérifie **Stereo / Gaze → Eye Tracking Ready**. **Ctrl + F2** ouvre Toolkit.
 - **Session interrompue :** ferme EVO puis utilise **Restaurer la session** avant de relancer. Si un essai a expiré, refais-le pour ne pas écraser des réglages plus récents.
 - **Alerte antivirus :** arrête le lancement, garde la protection active et [vérifie le paquet](../PUBLICATION.md). N’ajoute pas d’exclusion.

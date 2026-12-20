@@ -20,7 +20,7 @@ Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cibl
 
 | Menu | Raccourci par défaut | Où le trouver |
 |---|---|---|
-| OpenXR Toolkit | **Ctrl + F2** | Dans le casque, même sans calibration Pimax. La copie PrimaShock est chargée par Pulse sans remplacer la DLL système. |
+| OpenXR Toolkit | **Ctrl + F2** | Dans le casque. La copie PrimaShock est chargée par Pulse sans remplacer la DLL système. |
 | Cheeky | **F8** | Donner le focus à la fenêtre EVO sur le PC. Le panneau est également envoyé au casque en mode VR. |
 
 ### Cheeky dans le casque et suivi oculaire
@@ -84,14 +84,14 @@ Cliquer sur le compteur **Objectif** ou sur **Paramètres → Cible FPS**. Le ch
 
 - **Auto** suit la fréquence active : par exemple, 80 Hz → 80 FPS, 90 Hz → 90 FPS (11,11 ms par image). Aucun passage forcé à 72 Hz. Si la fréquence est inconnue, Auto ne modifie pas les limites FPS du jeu.
 - **Manuel** : si OpenXR propose le mode et que le suivi FPS est actif, Pulse peut le demander pour la session. Le runtime peut refuser. En l’absence de données de fréquence, sélectionner soi-même la cible correspondant au casque : c’est une limite dans EVO, pas un changement de la dalle.
-- **[Pimax Dream Air](https://www.pimax.com/product/dream-air) : 72 et 90 Hz.** Si un seul mode est exposé, un choix différent est mémorisé et marqué « en attente ». Régler la fréquence dans Pimax Play puis cliquer sur **Actualiser**. En attendant, Pulse suit le mode actif. Sans suivi FPS, Pulse ne demande jamais de changement de fréquence.
+- Si la fréquence souhaitée est indisponible, sélectionnez un mode compatible dans le logiciel du casque puis cliquez sur **Actualiser**. Pulse suit le mode actif en attendant.
 - La densité initiale en stéréo, le graphique, le seuil des images longues et les critères de l’apprentissage tiennent compte de la cible. Une fréquence incohérente ou inconnue ne sert pas à l’apprentissage. Sans apprentissage, les limites du jeu sont également protégées.
 
 ## Recadrage vertical avec ou sans visière
 
 Dans **Équilibre → Réglages de la session**, les curseurs **Haut** et **Bas** restent accessibles sous **Casque virtuel Le Dour** lorsque OpenXR Toolkit est disponible et que le casque est mesuré. Les deux valeurs sont indépendantes de la visière. Elles représentent la part retirée de chaque côté de l’horizon, de 0 à 90 %. Pour conserver plus de ciel, réduisez **Haut**. Pour voir davantage du tableau de bord, réduisez **Bas**.
 
-- Les deux valeurs à **0 %** enlèvent le recadrage vertical. **Réinitialiser** reprend le cadrage d’origine, qui n’est pas nécessairement nul. Exemple : sur le Dream Air de référence, les angles Toolkit conservés de 31 % en haut et 75 % en bas correspondent à 69 % et 25 % retirés.
+- Les deux valeurs à **0 %** enlèvent le recadrage vertical. **Réinitialiser** reprend le cadrage d’origine, qui n’est pas nécessairement nul.
 - Le choix est mémorisé par casque et runtime et s’applique au prochain lancement. Pulse actualise la résolution par œil, et, si l’apprentissage est actif, recalcule la densité de départ. Un cadrage personnalisé dispose d’un apprentissage distinct. Basculer la visière seule ne change pas le cadrage.
 - OpenXR Toolkit applique la coupe pour la session. Pulse restaure les valeurs Toolkit à la sortie et ne modifie pas le fichier partagé de Le Dour. Les préréglages avancés, le mode Quad et FG ×2 ne reprennent pas ces deux curseurs.
 
@@ -119,7 +119,7 @@ Le diagnostic est une estimation, pas une mesure directe du temps GPU. Le lanceu
 | Quad-view natif | Utilise la prise en charge annoncée par EVO et le runtime, sans superposer DLSS ni cadrage Toolkit. |
 | Cheeky FG ×2 | Expérimental, non recommandé par défaut. À 72 Hz, vise 36 images calculées et 36 interpolées. Des exceptions répétées ont été observées sur EVO 0.10.2. |
 
-Le casque virtuel Le Dour utilise sa couche avec un cadrage Le Dour nul pour éviter un double recadrage. Sur un Dream Air de référence (5190 × 4168 par œil) sans calibration ni résolution forcée préexistante, la préparation permet un cadrage de session 31/75 à 90 %. Les autres casques utilisent la résolution détectée. Pulse ne copie pas la calibration ou les données oculaires d’un autre utilisateur.
+Le casque virtuel Le Dour utilise sa couche avec un cadrage Le Dour nul pour éviter un double recadrage. Utilisez la résolution détectée pour votre casque. Pulse ne copie pas la calibration ou les données oculaires d’un autre utilisateur.
 
 Le suivi mesure les images soumises à OpenXR, pas les images physiques de la dalle. Le couper retire la couche Pulse, la demande de fréquence et la collecte ; le runtime gère alors la fréquence. Aucun ajustement à partir des menus, replays ou images générées. Les réglages, sauvegardes et mesures restent sur le PC dans `%LOCALAPPDATA%\ACE_VR_Kit`. Les rapports peuvent contenir des chemins locaux : ne pas les publier sans les relire.
 
@@ -129,4 +129,4 @@ Le suivi mesure les images soumises à OpenXR, pas les images physiques de la da
 - [Signaler un problème](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/issues/new) en précisant la version d’EVO, le casque, le GPU et le mode utilisé. Masquer les identifiants avant de joindre des extraits de journal.
 - La version 4.3 est distribuée sous forme d’application empaquetée. Le code historique du [kit 3.3.3](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/tree/v3.3.3) et son [ancienne publication](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v3.3.3) restent disponibles. Ne pas mélanger les deux versions.
 
-Projet indépendant, non affilié à KUNOS Simulazioni, 505 Games, NVIDIA ou Pimax.
+Projet indépendant, non affilié à KUNOS Simulazioni, 505 Games, NVIDIA ou aux fabricants de matériel.

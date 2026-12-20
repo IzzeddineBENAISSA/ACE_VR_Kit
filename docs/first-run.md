@@ -4,7 +4,7 @@
 
 **Start with Adaptive balance. Test where you actually drive. Keep the settings you tested, not a suggestion you haven't tried.**
 
-The screenshots use a Dream Air at 72 Hz. Your headset, resolution and target may differ. Do not copy the example crop or density.
+These screenshots use simulated hardware to illustrate the controls. Keep **Auto** and check the refresh rate reported by your headset. The example FPS, density and crop are not recommended settings.
 
 ## 1. Start Pulse
 
@@ -62,7 +62,7 @@ Hover over the learning card **ⓘ** in **Settings**. It shows the number of run
 
 ### If something goes wrong
 
-- **Hz unknown:** start the headset software, wake the headset, return to Pulse and select **Refresh**. On Dream Air, change 72/90 Hz in Pimax Play if necessary.
+- **Hz unknown:** start the headset software, wake the headset, return to Pulse and select **Refresh**. If necessary, choose a supported refresh rate in your headset software.
 - **No Cheeky menu:** focus EVO on the desktop and press **F8**. Check **Stereo / Gaze → Eye Tracking Ready**. **Ctrl + F2** opens Toolkit.
 - **Interrupted session:** close EVO and use **Restore session** before relaunching. If Pulse says a test expired, repeat it instead of overwriting newer settings.
 - **Security alert:** stop, keep protection enabled and [check the package](../PUBLICATION.md). Do not add an exclusion.

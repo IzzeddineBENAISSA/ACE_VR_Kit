@@ -1,15 +1,21 @@
-# ACE VR Pulse 4.3.21
+# ACE VR Pulse 4.3.22
 
 [English](README.md) · Français
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · Français / English
 
-[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.21/ACE-VR-Pulse-4.3.21-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.21) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
+[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.22/ACE-VR-Pulse-4.3.22-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.22) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
 
-Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cible FPS** suit la fréquence active du casque. Le niveau de performance réel dépend de la scène et du matériel. L’application détecte le CPU, la mémoire, le GPU associé au casque et la résolution recommandée par œil. Elle ne remplace pas les DLL NVIDIA du jeu.
+Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cible FPS** suit la fréquence active du casque. Le niveau de performance réel dépend de la scène et du matériel. L’application détecte le CPU, la mémoire, le GPU associé au casque et la résolution recommandée par œil. Les sessions stéréo DLSS gérées utilisent temporairement DLSS SR 3.8.10 par défaut.
 
 [**Commencer ici : guide illustré de première utilisation**](docs/premier-lancement.md) · [English guide](docs/first-run.md)
 
 ![Accueil de Pulse](docs/images/home-fr.png)
+
+## Avant le premier lancement : DLSS SR
+
+Pulse 4.3.22 utilise **DLSS Super Resolution 3.8.10 par défaut** en stéréo DLSS gérée compatible. Si nécessaire, Pulse télécharge la version choisie depuis le serveur de DLSS Swapper, la vérifie, remplace temporairement la DLL SR du jeu, puis restaure l’original à la fermeture. Les fichiers NR et Frame Generation restent inchangés.
+
+Pour éviter le téléchargement et le remplacement, ouvre **Avancé → Réglages détaillés → Installation** avant de jouer et sélectionne **Conserver la DLL présente dans le jeu**. [Guide illustré](docs/premier-lancement.md#dlss-sr).
 
 ## Mise à jour et diagnostic
 
@@ -66,7 +72,7 @@ Pour les profils VR stéréo, Pulse conserve automatiquement la couche OpenXR Mi
 
 Utilisez la source **OpenXR Mirror Capture** dans OBS. Pulse ne fournit pas le [plugin OBS Mirror](https://github.com/Jabbah/OpenXR-Layer-OBSMirror), ne modifie pas les scènes et ne démarre ni diffusion ni enregistrement. La configuration Windows, les désactivations explicites et le mode Quad-view restent respectés. La compatibilité de la capture a été vérifiée en stéréo, pas en Quad-view.
 
-## Réglages 3D par profil · 4.3.21
+## Réglages 3D par profil · 4.3.22
 
 Dans **Avancé → Réglages 3D**, choisissez les effets volumétriques, le voile lumineux (Veil), la distance des rétroviseurs et la qualité du sol. Le panneau affiche les valeurs prévues au lancement, pas une mesure de FPS. Les choix sont conservés séparément pour chaque mode.
 
@@ -80,7 +86,7 @@ Dans **Avancé → Réglages 3D**, choisissez les effets volumétriques, le voil
 Dans **Modules VR**, activez **Cheeky**, **Menu VR et suivi du regard**, puis **DLSS 5 NR · Neural Rendering**. Lancez EVO depuis Pulse. Le choix reste enregistré. Il est désactivé par défaut sur un nouveau PC.
 
 - Fonctionne en **Équilibre**, **Marge de fluidité**, **Netteté prioritaire** et **Hardcore**. NR est suspendu en Quad-view et en FG ×2. Cheeky et le suivi du regard fonctionnent sans NR en stéréo compatible, y compris en Personnalisé.
-- Pulse utilise le NR expérimental de Cheeky en une passe fovéale avant le DLSS SR, et non le NR natif d’EVO. Le style, l’intensité et l’échelle de travail existants sont conservés. Une carte RTX, le DLSS et un module NR signé par NVIDIA sont nécessaires. Pulse ne fournit ni ne remplace les DLL NVIDIA. Le NR peut réduire les FPS.
+- Pulse utilise le NR expérimental de Cheeky en une passe fovéale avant le DLSS SR, et non le NR natif d’EVO. Le style, l’intensité et l’échelle de travail existants sont conservés. Une carte RTX, le DLSS et un module NR signé par NVIDIA sont nécessaires. Le ZIP ne contient aucune DLL NVIDIA. Le choix de version SR ne modifie pas les fichiers NR et FG. Le NR peut réduire les FPS.
 - **NR demandé** signifie que Pulse a configuré la session. **NR confirmé** signifie que le journal de Cheeky signale au moins une évaluation Direct3D 12 pour ce lancement. Cela ne garantit pas la cadence ni un suivi oculaire continu. Si le signal manque, vérifiez **F8 → Diagnostics**. L’apprentissage en Équilibre est séparé avec et sans NR.
 - **Réglages du jeu** : Pulse n’écrit pas le profil vidéo. Activez le DLSS et laissez le NR natif et la génération d’images désactivés dans EVO pour éviter les conflits.
 

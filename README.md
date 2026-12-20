@@ -1,14 +1,20 @@
-# ACE VR Pulse 4.3.21
+# ACE VR Pulse 4.3.22
 
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · English / [Français](README.fr.md)
 
-[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.21/ACE-VR-Pulse-4.3.21-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.21) · [Verify your download](PUBLICATION.md)
+[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.22/ACE-VR-Pulse-4.3.22-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.22) · [Verify your download](PUBLICATION.md)
 
 Pulse prepares OpenXR sessions for Assetto Corsa EVO. It detects your CPU, GPU, memory and headset resolution, then suggests a rendering profile and a frame rate target. By default, the target follows the active headset refresh rate. Actual performance depends on your hardware, settings and the scene.
 
 [**Start here: illustrated first-run guide**](docs/first-run.md) · [Guide illustré en français](docs/premier-lancement.md)
 
 ![Pulse dashboard](docs/images/home-en.png)
+
+## Before your first launch: DLSS SR
+
+**4.3.22 defaults to DLSS Super Resolution 3.8.10** for compatible managed stereo launches. Pulse can download a missing version from the DLSS Swapper server, verify it, temporarily switch the game’s SR file, then restore the original on exit. NR and Frame Generation files are untouched.
+
+To avoid the download and file switch, open **Advanced → Detailed settings → Installation** before playing and choose **Conserver la DLL présente dans le jeu**. [Illustrated instructions](docs/first-run.md#dlss-sr).
 
 ## Updating and reporting issues
 
@@ -25,7 +31,7 @@ Pulse skips disconnected Steam libraries. If necessary, choose **Locate EVO** an
 1. Install EVO through Steam and set up your GPU driver and headset's OpenXR runtime. Turn on the headset. The reference build is **EVO 0.10.2**, on Windows 10/11 x64 with .NET Framework 4.8 and Windows PowerShell 5.1.
 2. Download the **Windows x64 ZIP** above, not GitHub's source archive. [Verify the signature and checksum](PUBLICATION.md), then extract the entire folder to a new location outside the game directory.
 3. Close EVO, leave Steam open and start **ACE-VR-Pulse.exe** as a normal user. Select **Paramètres → English** to switch the interface. The separate legacy tools are in French.
-4. Open **VR modules → Set up this PC**. Review the Windows prompt. Pulse bundles Visual C++ x64, OpenXR Toolkit 1.3.2, Le Dour 0.5.0 and Cheeky 0.7.0 for RTX. The installers register shared OpenXR layers. Cheeky's official components use a test certificate; the modified bridge is built separately. Pulse does not replace NVIDIA DLLs.
+4. Open **VR modules → Set up this PC**. Review the Windows prompt. Pulse bundles Visual C++ x64, OpenXR Toolkit 1.3.2, Le Dour 0.5.0 and Cheeky 0.7.0 for RTX. The installers register shared OpenXR layers. Cheeky's official components use a test certificate; the modified bridge is built separately. Setup does not replace NVIDIA DLLs. Managed DLSS stereo launches can temporarily switch the SR file as described above.
 5. If asked to initialize VR, wait for the game menu and exit EVO. Choose **Adaptive balance → Launch EVO in VR**. Keep Pulse open until the game exits. After an interrupted launch, use **Restore session** before starting again.
 
 ## Choose a rendering mode

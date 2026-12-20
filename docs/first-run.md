@@ -1,6 +1,6 @@
-# Your first VR profile · Pulse 4.3.21
+# Your first VR profile · Pulse 4.3.22
 
-[Français](premier-lancement.md) · [Download for Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.21/ACE-VR-Pulse-4.3.21-win-x64.zip) · [Verify the ZIP](../PUBLICATION.md)
+[Français](premier-lancement.md) · [Download for Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.22/ACE-VR-Pulse-4.3.22-win-x64.zip) · [Verify the ZIP](../PUBLICATION.md)
 
 **Start with Adaptive balance. Test where you actually drive. Keep the settings you tested, not a suggestion you haven't tried.**
 
@@ -13,6 +13,22 @@ These screenshots use simulated hardware to illustrate the controls. Keep **Auto
 3. Run **ACE-VR-Pulse.exe** normally. Switch languages under **Paramètres → English**. Check the headset and GPU at the top. An empty **Last session** is normal.
 
 ![Home screen: detected headset and GPU, target, FPS monitoring and Launch EVO in VR](images/home-en.png)
+
+## DLSS SR
+
+Before launching EVO, open **Advanced → Detailed settings → Installation**. The detailed window is in French. Under **DLSS Super Resolution**, choose:
+
+- **3.8.10** — the default for managed DLSS stereo sessions.
+- **310.9.16** — alternate SR version.
+- **Conserver la DLL présente dans le jeu** — leave the installed SR file untouched. Choose this for offline use without a cached DLL or if the game folder is not writable.
+
+The choice is saved immediately. **← Retour à Pulse** takes you back. **VR modules** shows the installed file version and the target, not proof of the driver’s active model.
+
+![Detailed settings with the SR selector and Return to Pulse at top right](images/dlss-sr.png)
+
+If needed, Pulse downloads the selected version from the DLSS Swapper server, verifies the ZIP and DLL hashes and NVIDIA signature, and caches the file. The temporary swap is reversed when EVO closes. After an interrupted launch, use **Restore session**. Do not change the DLL through another tool during a session. Initialization, protected game settings, FSR, native quad views and FG ×2 do not use this swap.
+
+If hardware appears but EVO has not reported DLSS or FSR, choose **Set up EVO in VR**, reach the VR menu and exit normally. Wake the headset and refresh if the resolution is unknown.
 
 ## 2. Prepare this PC once
 
@@ -36,7 +52,7 @@ If you prefer smoother driving over detail, try **Performance first**. For sharp
 
 ![Advanced: Adaptive balance selected above the other rendering modes](images/profiles-en.png)
 
-*4.3.21 display note: the Hardcore description still says “no learning”. The mode does learn, with smaller changes that prioritize quality.*
+*4.3.22 display note: the Hardcore description still says “no learning”. The mode does learn, with smaller changes that prioritize quality.*
 
 ## 4. Set the target and drive
 

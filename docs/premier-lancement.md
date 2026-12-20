@@ -1,6 +1,6 @@
-# Ton premier profil VR · Pulse 4.3.21
+# Ton premier profil VR · Pulse 4.3.22
 
-[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.21/ACE-VR-Pulse-4.3.21-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
+[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.22/ACE-VR-Pulse-4.3.22-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
 
 **Commence en Équilibre adaptatif. Teste sur ton parcours habituel. Garde le réglage que tu as essayé, pas une proposition encore jamais testée.**
 
@@ -13,6 +13,22 @@ Les captures utilisent un matériel simulé pour illustrer les commandes. Garde 
 3. Lance **ACE-VR-Pulse.exe** normalement. Vérifie le casque et la carte graphique en haut de l’écran. Au premier lancement, le panneau **Dernière session** est vide : c’est normal.
 
 ![Accueil : casque et GPU détectés, objectif, suivi des FPS et bouton de lancement](images/home-fr.png)
+
+## DLSS SR
+
+Avant de lancer EVO, ouvre **Avancé → Réglages détaillés → Installation**. Sous **DLSS Super Resolution**, choisis :
+
+- **3.8.10** — valeur par défaut en stéréo DLSS gérée.
+- **310.9.16** — autre version SR proposée.
+- **Conserver la DLL présente dans le jeu** — aucun remplacement ni téléchargement SR. À choisir si tu es hors ligne sans DLL en cache ou si le dossier du jeu est protégé en écriture.
+
+Le choix est enregistré immédiatement. Clique sur **← Retour à Pulse**. Le panneau **Modules VR** affiche la version du fichier installé et la cible, pas une confirmation du modèle actif dans le pilote.
+
+![Choix de la version SR et retour à Pulse en haut à droite](images/dlss-sr.png)
+
+Si nécessaire, Pulse télécharge la version depuis le serveur de DLSS Swapper, vérifie les empreintes du ZIP et de la DLL ainsi que la signature NVIDIA, puis garde une copie en cache. Pulse restaure la DLL initiale à la fermeture. Après une interruption, utilise **Restaurer la session**. Ne modifie pas la DLL avec un autre outil pendant la session. Pas de remplacement pendant l’initialisation, en mode protégé, FSR, Quad-view natif ou FG ×2.
+
+Si le matériel apparaît mais qu’EVO ne signale pas encore DLSS ou FSR, clique sur **Initialiser EVO en VR**, attends le menu VR puis quitte normalement. Si la résolution est inconnue, réveille le casque et actualise.
 
 ## 2. Préparer le PC une seule fois
 
@@ -36,7 +52,7 @@ Si la fluidité passe avant les détails, essaie **Marge de fluidité**. Pour mi
 
 ![Avancé : Équilibre adaptatif sélectionné dans les modes de rendu](images/profiles-fr.png)
 
-*Note pour la 4.3.21 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
+*Note pour la 4.3.22 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
 
 ## 4. Régler la cible et rouler
 

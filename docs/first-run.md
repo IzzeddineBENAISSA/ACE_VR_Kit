@@ -1,6 +1,6 @@
-# Your first VR profile · Pulse 4.3.15
+# Your first VR profile · Pulse 4.3.17
 
-[Français](premier-lancement.md) · [Download for Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.15/ACE-VR-Pulse-4.3.15-win-x64.zip) · [Verify the ZIP](../PUBLICATION.md)
+[Français](premier-lancement.md) · [Download for Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.17/ACE-VR-Pulse-4.3.17-win-x64.zip) · [Verify the ZIP](../PUBLICATION.md)
 
 **Start with Adaptive balance. Test where you actually drive. Keep the settings you tested, not a suggestion you haven't tried.**
 
@@ -30,7 +30,7 @@ If you prefer smoother driving over detail, try **Performance first**. For sharp
 
 ![Advanced: Adaptive balance selected above the other rendering modes](images/profiles-en.png)
 
-*4.3.15 display note: the Hardcore description still says “no learning”. The mode does learn, with smaller changes that prioritize quality.*
+*4.3.17 display note: the Hardcore description still says “no learning”. The mode does learn, with smaller changes that prioritize quality.*
 
 ## 4. Set the target and drive
 
@@ -59,6 +59,16 @@ Hover over the learning card **ⓘ** in **Settings**. It shows the number of run
 ![Illustrative completion screen using a demo profile: 2/2 and the Keep this test button](images/final-en.png)
 
 *Example only: the final screenshot uses a demo profile, not a performance benchmark.* Launch once more on your usual route to check the result. If your headset, target or driving conditions change, start a new series with learning on.
+
+### If Pulse asks you to repeat a test
+
+Use the same server, car, route, traffic and lighting. Pulse can detect some changes in server or initial weather, not actual sunlight. Adaptive balance can test global detail or shadows before lowering pixel density. An uncertain result may need another run. If a change does not help, Pulse can restore the previous settings on the next launch. Wait for the new result before saving.
+
+### Save manual changes to Custom
+
+After a managed launch, apply your graphics or VR edits in EVO and exit normally. Pulse asks once per edited session, even in Custom. **OK** creates or replaces Custom and selects it immediately. **Ignore**, Escape or closing the dialog leaves your Pulse profile and selection unchanged. This is separate from keeping a learning trial. Automatic adjustments do not trigger this prompt.
+
+![End-of-session confirmation with Ignore and OK](images/custom-en.png)
 
 ## Optional beta diagnostics
 

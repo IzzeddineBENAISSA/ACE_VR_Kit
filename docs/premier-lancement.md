@@ -1,6 +1,6 @@
-# Ton premier profil VR · Pulse 4.3.15
+# Ton premier profil VR · Pulse 4.3.17
 
-[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.15/ACE-VR-Pulse-4.3.15-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
+[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.17/ACE-VR-Pulse-4.3.17-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
 
 **Commence en Équilibre adaptatif. Teste sur ton parcours habituel. Garde le réglage que tu as essayé, pas une proposition encore jamais testée.**
 
@@ -30,7 +30,7 @@ Si la fluidité passe avant les détails, essaie **Marge de fluidité**. Pour mi
 
 ![Avancé : Équilibre adaptatif sélectionné dans les modes de rendu](images/profiles-fr.png)
 
-*Note pour la 4.3.15 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
+*Note pour la 4.3.17 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
 
 ## 4. Régler la cible et rouler
 
@@ -59,6 +59,16 @@ Dans **Paramètres**, survole le bloc d’apprentissage **ⓘ**. Tu verras les s
 ![Exemple de fin d’apprentissage sur un profil de démonstration : 2/2 et bouton pour garder l’essai](images/final-fr.png)
 
 *La dernière capture utilise un profil de démonstration. Ce n’est pas un résultat de performance.* Relance une dernière fois sur ton parcours habituel pour vérifier le résultat. Si tu changes de casque, de cible ou de type de parcours, réactive l’apprentissage pour une nouvelle série.
+
+### Si Pulse te demande de refaire un essai
+
+Garde le même serveur, la même voiture, le même trajet et des conditions de trafic et d’éclairage comparables. Pulse peut détecter certains changements de serveur ou de météo initiale, pas l’ensoleillement réel. Équilibre peut tester le détail global ou les ombres avant de réduire la densité. Si le résultat est incertain, répète l’essai. Sans gain mesurable, Pulse peut rétablir les réglages précédents au prochain lancement. Attends le nouveau bilan avant d’enregistrer.
+
+### Enregistrer tes modifications dans Personnalisé
+
+Après un lancement géré par Pulse, applique tes modifications graphiques ou VR dans EVO, puis quitte normalement. Pulse te demande confirmation une fois par session modifiée, même en Personnalisé. **OK** crée ou remplace le profil Personnalisé et le sélectionne immédiatement. **Ignorer**, Échap ou la fermeture de la fenêtre conservent ton profil et ton mode Pulse précédents. Cette action est distincte de la validation d’un essai d’apprentissage. Les ajustements automatiques ne déclenchent pas la fenêtre.
+
+![Confirmation en fin de session avec Ignorer et OK](images/custom-fr.png)
 
 ## Diagnostic facultatif
 

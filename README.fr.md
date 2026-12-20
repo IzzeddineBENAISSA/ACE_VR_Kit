@@ -1,9 +1,9 @@
-# ACE VR Pulse 4.3.15
+# ACE VR Pulse 4.3.17
 
 [English](README.md) · Français
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · Français / English
 
-[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.15/ACE-VR-Pulse-4.3.15-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.15) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
+[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.17/ACE-VR-Pulse-4.3.17-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.17) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
 
 Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cible FPS** suit la fréquence active du casque. Le niveau de performance réel dépend de la scène et du matériel. L’application détecte le CPU, la mémoire, le GPU associé au casque et la résolution recommandée par œil. Elle ne remplace pas les DLL NVIDIA du jeu.
 
@@ -49,10 +49,10 @@ Si une version 4.3.1 à 4.3.8 était déjà configurée, il suffit de lancer **l
 
 1. Dans **Avancé**, choisissez par exemple **Marge de fluidité**, puis lancez EVO depuis Pulse.
 2. Dans les options vidéo d’EVO, modifiez un réglage graphique ou VR et cliquez sur **Appliquer**. Pulse compare les valeurs sauvegardées avec celles envoyées au jeu. Un simple passage dans le menu, une annulation ou des valeurs inchangées ne créent pas de profil.
-3. **Personnalisé** conserve les réglages du profil de départ avec vos modifications : si vous changez uniquement les ombres, la densité et le DLSS restent ceux du lancement. Pulse vérifie aussi le résultat à la fermeture du jeu et sélectionne automatiquement ce mode pour les prochains lancements, même après redémarrage du PC.
-4. Refaites **Appliquer** pour actualiser ce même profil. Pour le quitter, choisissez un autre mode dans **Avancé**. Le dernier profil Personnalisé reste disponible ; une nouvelle modification validée dans un autre préréglage le remplace.
+3. Quittez EVO normalement. Pulse demande une confirmation pour les modifications encore appliquées. **OK** enregistre le résultat dans Personnalisé et sélectionne ce mode immédiatement et aux prochains lancements.
+4. **Ignorer**, Échap ou la fermeture du dialogue conservent le mode et le profil Pulse précédents. Une nouvelle session avec des changements manuels déclenche une nouvelle demande, même en Personnalisé.
 
-Il existe un seul profil Personnalisé local par utilisateur Windows. Il devient sélectionnable après une modification réelle détectée. Pulse conserve les paramètres graphiques et VR reconnus, pas les identifiants d’écran ni les capacités matérielles. Une limite FPS modifiée dans EVO reste prioritaire ; sinon, la cible de Pulse continue de s’appliquer. Les modules compatibles sont réévalués au lancement. Les réglages F8 et Toolkit sont indépendants du profil vidéo EVO.
+Il existe un seul profil Personnalisé local par utilisateur Windows. Il devient sélectionnable après confirmation avec OK. Pulse conserve les paramètres graphiques et VR reconnus, pas les identifiants d’écran ni les capacités matérielles. Une limite FPS modifiée dans EVO reste prioritaire ; sinon, la cible de Pulse continue de s’appliquer. Les modules compatibles sont réévalués au lancement. Les réglages F8 et Toolkit sont indépendants du profil vidéo EVO.
 
 Le suivi FPS n’est pas obligatoire. Les ajustements temporaires ne remplacent pas le profil Personnalisé enregistré. Si vous coupez complètement l’apprentissage dans Paramètres, **Réglages du jeu** reste prioritaire : Pulse ne réécrit pas le profil VR et conserve votre dernier mode pour la réactivation.
 
@@ -62,13 +62,13 @@ Pour les profils VR stéréo, Pulse conserve automatiquement la couche OpenXR Mi
 
 Utilisez la source **OpenXR Mirror Capture** dans OBS. Pulse ne fournit pas le [plugin OBS Mirror](https://github.com/Jabbah/OpenXR-Layer-OBSMirror), ne modifie pas les scènes et ne démarre ni diffusion ni enregistrement. La configuration Windows, les désactivations explicites et le mode Quad-view restent respectés. La compatibilité de la capture a été vérifiée en stéréo, pas en Quad-view.
 
-## Réglages 3D par profil · 4.3.15
+## Réglages 3D par profil · 4.3.17
 
 Dans **Avancé → Réglages 3D**, choisissez les effets volumétriques, le voile lumineux (Veil), la distance des rétroviseurs et la qualité du sol. Le panneau affiche les valeurs prévues au lancement, pas une mesure de FPS. Les choix sont conservés séparément pour chaque mode.
 
 - **Profil** garde la valeur du mode ou du jeu. Tous les choix sont sur Profil par défaut.
 - **Enregistrer** conserve vos choix pour le prochain lancement géré. Les valeurs explicites passent après le calcul du profil et de l’apprentissage. **Tout sur Profil**, puis **Enregistrer**, supprime les quatre dérogations du mode sélectionné.
-- Si vous appliquez de nouveaux réglages dans EVO, le nouveau profil Personnalisé reprend les valeurs effectives. Il ne réapplique pas les anciennes dérogations du précédent profil Personnalisé.
+- Si vous appliquez de nouveaux réglages dans EVO et confirmez avec OK, le nouveau profil Personnalisé reprend les valeurs effectives. Il ne réapplique pas les anciennes dérogations du précédent profil Personnalisé.
 - Le mode **Réglages du jeu** reste en lecture seule. Pas de modification du programme ou des archives d’EVO. Aucune installation d’ACEVO Community Patches et aucun changement des collisions.
 
 ## DLSS 5 NR depuis Pulse
@@ -106,7 +106,7 @@ Dans **Équilibre → Réglages de la session**, les curseurs **Haut** et **Bas*
 Dans **Paramètres → Apprentissage automatique**, sélectionnez **Free Roam en ligne**, **Free Roam solo** ou **Circuit** avant le lancement. Sinon, le premier essai valide fixe la référence. Les cinq modes stéréo ont chacun leur historique. L’apprentissage nécessite le suivi FPS, y compris avec le menu Cheeky sur le bureau ou dans le casque. Le mode FG ×2 n’est pas utilisé.
 
 1. Pour le Free Roam, choisissez un serveur chargé. Répétez au moins trois minutes au volant dans des conditions comparables : même voiture, parcours, météo, trafic et cible FPS. Évitez les pauses prolongées : le HUD peut aussi être affiché à l’arrêt. Un circuit vide ne permet pas de prédire les FPS sur un serveur chargé.
-2. Quittez le jeu. Dans Paramètres, survolez le bloc d’apprentissage pour lire le diagnostic et la prochaine adaptation. 0/2 compte les essais stables consécutifs, pas les sessions analysées. En cas de limite CPU, Pulse ajuste le détail global puis la distance de vue. En cas de limite GPU, il ajuste la densité puis, si le mode le permet, le DLSS.
+2. Quittez le jeu. Dans Paramètres, survolez le bloc d’apprentissage pour lire le diagnostic et la prochaine adaptation. 0/2 compte les essais stables consécutifs, pas les sessions analysées. En cas de limite CPU, Pulse ajuste le détail global puis la distance de vue. En cas de limite GPU, Équilibre peut tester le détail global ou les ombres avant de réduire la densité ou la qualité DLSS. Pulse distingue la charge des threads d’EVO des attentes OpenXR et peut annuler un essai sans gain mesurable. Gardez si possible le même serveur et le même éclairage.
 3. Répétez le même test jusqu’à satisfaction. **Garder l’essai et désactiver l’apprentissage** sauvegarde le profil VR puis enregistre une fois dans EVO les réglages 3D et FPS du dernier essai validé pour ce scénario, et non le prochain ajustement. Confirmation requise. L’ancien profil reste sous `%LOCALAPPDATA%\ACE_VR_Kit\pulse\saved-profiles`. Si vous avez modifié le profil entre-temps, la sauvegarde est refusée : refaites un test. **L’interrupteur seul n’écrit rien dans le jeu.**
 
 Les apprentissages sont séparés par scénario, configuration matérielle, cible FPS et variante de Cheeky. **Si vous changez de scénario, sélectionnez-le avant de lancer EVO** : Pulse ne peut pas savoir à l’avance quel serveur vous allez rejoindre. Une session hors scénario ou mélangeant plusieurs catégories ne remplace pas l’essai de référence. La voiture, la météo et la densité du trafic restent à contrôler par le joueur.

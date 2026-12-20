@@ -1,6 +1,6 @@
-# Your first VR profile · Pulse 4.3.13
+# Your first VR profile · Pulse 4.3.15
 
-[Français](premier-lancement.md) · [Download for Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.13/ACE-VR-Pulse-4.3.13-win-x64.zip) · [Verify the ZIP](../PUBLICATION.md)
+[Français](premier-lancement.md) · [Download for Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.15/ACE-VR-Pulse-4.3.15-win-x64.zip) · [Verify the ZIP](../PUBLICATION.md)
 
 **Start with Adaptive balance. Test where you actually drive. Keep the settings you tested, not a suggestion you haven't tried.**
 
@@ -30,7 +30,7 @@ If you prefer smoother driving over detail, try **Performance first**. For sharp
 
 ![Advanced: Adaptive balance selected above the other rendering modes](images/profiles-en.png)
 
-*4.3.13 display note: the Hardcore description still says “no learning”. The mode does learn, with smaller changes that prioritize quality.*
+*4.3.15 display note: the Hardcore description still says “no learning”. The mode does learn, with smaller changes that prioritize quality.*
 
 ## 4. Set the target and drive
 
@@ -59,6 +59,20 @@ Hover over the learning card **ⓘ** in **Settings**. It shows the number of run
 ![Illustrative completion screen using a demo profile: 2/2 and the Keep this test button](images/final-en.png)
 
 *Example only: the final screenshot uses a demo profile, not a performance benchmark.* Launch once more on your usual route to check the result. If your headset, target or driving conditions change, start a new series with learning on.
+
+## Optional beta diagnostics
+
+1. **Before driving**, open **Settings → Beta log collection** and turn it on. It is off by default and independent of learning. Keep **FPS monitoring** on if you want to include performance statistics.
+2. Reproduce the problem, exit EVO and return to **Settings**. Select **Export logs** and choose where to save the **.log** file. The button stays disabled until a session is recorded.
+3. Review the file in a text editor. Send it yourself through your preferred channel with a short description of the issue. Pulse never uploads it. Turn collection off to stop recording new sessions; existing records remain exportable.
+
+The file contains up to five recorded sessions with UTC times, hardware, VR settings, issue codes, and FPS summaries when available. It excludes raw game logs and eye coordinates. An unfinished session does not prove a system crash.
+
+![Beta log collection enabled with two demo sessions ready to export](images/beta-en.png)
+
+### Future updates
+
+Close EVO and restore any pending session. Click **Refresh**. If **Update now** appears at the bottom, select it. Pulse checks the signed download and restarts. If GitHub cannot be reached, check the [release page](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/latest) manually.
 
 ### If something goes wrong
 

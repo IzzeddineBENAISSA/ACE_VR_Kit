@@ -1,15 +1,21 @@
-# ACE VR Pulse 4.3.13
+# ACE VR Pulse 4.3.15
 
 [English](README.md) · Français
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · Français / English
 
-[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.13/ACE-VR-Pulse-4.3.13-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.13) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
+[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.15/ACE-VR-Pulse-4.3.15-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.15) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
 
 Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cible FPS** suit la fréquence active du casque. Le niveau de performance réel dépend de la scène et du matériel. L’application détecte le CPU, la mémoire, le GPU associé au casque et la résolution recommandée par œil. Elle ne remplace pas les DLL NVIDIA du jeu.
 
 [**Commencer ici : guide illustré de première utilisation**](docs/premier-lancement.md) · [English guide](docs/first-run.md)
 
 ![Accueil de Pulse](docs/images/home-fr.png)
+
+## Mise à jour et diagnostic
+
+**Version 4.3.13 ou antérieure ?** Télécharge une fois le ZIP Windows ci-dessus, extrais-le dans un dossier neuf et ouvre le nouvel exécutable. À partir de la 4.3.14, Pulse vérifie GitHub au démarrage et quand tu cliques sur **Actualiser**. Si une version stable plus récente est disponible, ferme EVO, restaure toute session en attente puis clique sur **Mettre à jour maintenant**. Pulse vérifie la signature et l’empreinte avant de relancer l’application.
+
+La collecte des logs bêta est **désactivée par défaut**. Active-la dans **Paramètres** avant ton essai. Tu peux exporter jusqu’à cinq sessions dans un fichier local. Relis-le avant de le partager ; Pulse ne l’envoie pas. [Mode d’emploi illustré](docs/premier-lancement.md#diagnostic-facultatif).
 
 ## Nouveau PC · installation complète
 
@@ -56,7 +62,7 @@ Pour les profils VR stéréo, Pulse conserve automatiquement la couche OpenXR Mi
 
 Utilisez la source **OpenXR Mirror Capture** dans OBS. Pulse ne fournit pas le [plugin OBS Mirror](https://github.com/Jabbah/OpenXR-Layer-OBSMirror), ne modifie pas les scènes et ne démarre ni diffusion ni enregistrement. La configuration Windows, les désactivations explicites et le mode Quad-view restent respectés. La compatibilité de la capture a été vérifiée en stéréo, pas en Quad-view.
 
-## Réglages 3D par profil · 4.3.13
+## Réglages 3D par profil · 4.3.15
 
 Dans **Avancé → Réglages 3D**, choisissez les effets volumétriques, le voile lumineux (Veil), la distance des rétroviseurs et la qualité du sol. Le panneau affiche les valeurs prévues au lancement, pas une mesure de FPS. Les choix sont conservés séparément pour chaque mode.
 

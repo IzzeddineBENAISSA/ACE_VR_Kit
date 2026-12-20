@@ -1,6 +1,6 @@
-# Ton premier profil VR · Pulse 4.3.13
+# Ton premier profil VR · Pulse 4.3.15
 
-[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.13/ACE-VR-Pulse-4.3.13-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
+[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.15/ACE-VR-Pulse-4.3.15-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
 
 **Commence en Équilibre adaptatif. Teste sur ton parcours habituel. Garde le réglage que tu as essayé, pas une proposition encore jamais testée.**
 
@@ -30,7 +30,7 @@ Si la fluidité passe avant les détails, essaie **Marge de fluidité**. Pour mi
 
 ![Avancé : Équilibre adaptatif sélectionné dans les modes de rendu](images/profiles-fr.png)
 
-*Note pour la 4.3.13 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
+*Note pour la 4.3.15 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
 
 ## 4. Régler la cible et rouler
 
@@ -59,6 +59,20 @@ Dans **Paramètres**, survole le bloc d’apprentissage **ⓘ**. Tu verras les s
 ![Exemple de fin d’apprentissage sur un profil de démonstration : 2/2 et bouton pour garder l’essai](images/final-fr.png)
 
 *La dernière capture utilise un profil de démonstration. Ce n’est pas un résultat de performance.* Relance une dernière fois sur ton parcours habituel pour vérifier le résultat. Si tu changes de casque, de cible ou de type de parcours, réactive l’apprentissage pour une nouvelle série.
+
+## Diagnostic facultatif
+
+1. **Avant de rouler**, active **Paramètres → Collecte des logs bêta**. Elle est désactivée par défaut et indépendante de l’apprentissage. Garde le **Suivi des FPS** actif pour inclure les mesures de performance.
+2. Reproduis le problème, quitte EVO et reviens dans **Paramètres**. Clique sur **Exporter les logs** et choisis où enregistrer le fichier **.log**. Le bouton reste grisé tant qu’aucune session n’a été enregistrée.
+3. Relis le fichier dans un éditeur de texte. Envoie-le toi-même par le moyen de ton choix, avec une courte description du problème. Pulse ne le transmet jamais. Désactive la collecte pour arrêter les nouveaux enregistrements ; les précédents restent exportables.
+
+Le fichier regroupe jusqu’à cinq sessions avec heure UTC, matériel, réglages VR, codes d’incident et statistiques FPS si disponibles. Il ne contient ni journaux bruts du jeu ni coordonnées du regard. Une session non finalisée ne prouve pas que le PC a planté.
+
+![Collecte activée et deux sessions de démonstration prêtes à exporter](images/beta-fr.png)
+
+### Prochaines mises à jour
+
+Ferme EVO et restaure toute session en attente. Clique sur **Actualiser**. Si **Mettre à jour maintenant** apparaît en bas, clique dessus. Pulse vérifie le téléchargement signé puis redémarre. Si GitHub est inaccessible, consulte la [page des versions](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/latest).
 
 ### En cas de problème
 

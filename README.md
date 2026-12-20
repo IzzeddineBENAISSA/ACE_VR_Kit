@@ -1,14 +1,20 @@
-# ACE VR Pulse 4.3.13
+# ACE VR Pulse 4.3.15
 
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · English / [Français](README.fr.md)
 
-[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.13/ACE-VR-Pulse-4.3.13-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.13) · [Verify your download](PUBLICATION.md)
+[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.15/ACE-VR-Pulse-4.3.15-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.15) · [Verify your download](PUBLICATION.md)
 
 Pulse prepares OpenXR sessions for Assetto Corsa EVO. It detects your CPU, GPU, memory and headset resolution, then suggests a rendering profile and a frame rate target. By default, the target follows the active headset refresh rate. Actual performance depends on your hardware, settings and the scene.
 
 [**Start here: illustrated first-run guide**](docs/first-run.md) · [Guide illustré en français](docs/premier-lancement.md)
 
 ![Pulse dashboard](docs/images/home-en.png)
+
+## Updating and reporting issues
+
+**Using 4.3.13 or earlier?** Download the Windows ZIP above once. Extract into a fresh folder and open the new executable. Starting with 4.3.14, Pulse checks GitHub at startup and on **Refresh**. When a newer stable build is available, close EVO, restore any pending session and choose **Update now**. Pulse verifies the signed checksums before opening the new version.
+
+**Beta log collection is off by default.** Enable it before a test under **Settings**. Export up to five recorded sessions to one local file. Review it before sharing; Pulse does not upload it. [Illustrated instructions](docs/first-run.md#optional-beta-diagnostics).
 
 ## First launch
 

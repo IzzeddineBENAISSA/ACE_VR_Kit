@@ -1,44 +1,37 @@
-# ACE VR Pulse 4.3.10 · Vérification / Verification
+# Verify ACE VR Pulse 4.3.10
 
-**ZIP Windows x64** · `ACE-VR-Pulse-4.3.10-win-x64.zip` · **43 534 460 octets**
+**Windows x64** · `ACE-VR-Pulse-4.3.10-win-x64.zip` · 43,534,460 bytes
 
-SHA-256 : `548e1ff90fdd5a903347fc2ba51856cfda8634c40743a485a09271c8717b3db3`
+ZIP SHA-256: `548e1ff90fdd5a903347fc2ba51856cfda8634c40743a485a09271c8717b3db3`
 
-Empreinte SHA-256 de la clé publique RSA (DER SubjectPublicKeyInfo) :
-`5139637f6e8b416abb0c66cfba0e56650953d15dfc29e3874ce8556f52467296`
+RSA public key fingerprint (SHA-256 of DER SubjectPublicKeyInfo): `5139637f6e8b416abb0c66cfba0e56650953d15dfc29e3874ce8556f52467296`
 
-## Avant de lancer
+## Before running Pulse
 
-Depuis la [publication officielle](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.10), télécharger dans le même dossier le ZIP Windows, `SHA256SUMS.txt` et `SHA256SUMS.txt.sig`. Prendre le [vérificateur PowerShell](Verify-Pulse.ps1) depuis le dépôt officiel, pas depuis une archive non vérifiée. Le script est lisible, ne télécharge rien et contient la clé publique.
+Download the Windows ZIP, **SHA256SUMS.txt** and **SHA256SUMS.txt.sig** from the [official release](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.10) into one folder. Get [Verify-Pulse.ps1](Verify-Pulse.ps1) from this repository, not from an unverified archive. It contains the public key and makes no network requests. Run it from that folder:
 
 ```powershell
 .\Verify-Pulse.ps1 -Folder .
 ```
 
-Si l’exécution des scripts est restreinte, **ne pas désactiver la protection Windows**. Contrôle simple de l’empreinte à comparer à celle de cette page :
+If scripts are restricted, do not disable Windows protections. To check the ZIP alone, compare this result with the SHA-256 above:
 
 ```powershell
 Get-FileHash -LiteralPath .\ACE-VR-Pulse-4.3.10-win-x64.zip -Algorithm SHA256
 ```
 
-Alternative avec OpenSSL et la [clé publique](Pulse-public.pem) :
+Alternatively, use OpenSSL with the [public key](Pulse-public.pem):
 
 ```text
 openssl dgst -sha256 -verify Pulse-public.pem -signature SHA256SUMS.txt.sig SHA256SUMS.txt
 ```
 
-Vérifier ensuite que l’empreinte du ZIP correspond à celle du fichier signé. La signature est détachée, **ce n’est pas une signature Authenticode**. Windows peut indiquer « éditeur inconnu ». Ne pas exécuter un archiveur ou un programme tiers pour contourner un avertissement.
+Then compare the ZIP digest with the signed list. This is a detached signature, not Authenticode. Windows may show an unknown publisher. Do not bypass security warnings.
 
-## Périmètre
+## Scope and privacy
 
-- L’application Windows contient le moteur de calcul et les classes de traitement compilés, ainsi que l’interface et la logique de coordination PowerShell embarquées. Le dépôt ne contient pas les sources de développement de Pulse 4.3. Cette distribution n’est pas indécompilable.
-- À chaque démarrage, l’application compare le manifeste externe au manifeste intégré, puis vérifie la taille et l’empreinte des fichiers attendus. La signature du ZIP sert à vérifier également le lanceur. Ces contrôles ne protègent pas contre le remplacement simultané de toutes les références de confiance.
-- L’archive est créée à partir d’une liste de fichiers sélectionnés. Elle ne contient ni profils de joueurs, ni sauvegardes, export de registre, capture de test, journal, historique d’apprentissage, clé privée, identifiant Steam, fichiers du jeu ou DLL NVIDIA de remplacement. Le modèle Cheeky n’embarque pas la calibration apprise du poste de préparation.
-- Les modules optionnels et leurs licences sont décrits dans [les notices](THIRD_PARTY_NOTICES.md). Les outils historiques ne sont pas un moyen de contourner le contrôle de version.
-- Version précédente : [4.3.9](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.9). Extraire la 4.3.10 dans un dossier neuf.
+Pulse checks packaged file sizes and hashes against an embedded manifest at startup. Verify the ZIP first: a modified launcher is not a trusted verifier. These checks cannot protect against simultaneous replacement of all trusted references.
 
-## English
+The Windows package includes compiled code and embedded PowerShell orchestration, not the original Pulse development tree. It excludes player profiles, backups, logs, learning history, Steam IDs, private keys, game files and replacement NVIDIA DLLs. Cheeky's initial configuration omits machine-specific eye calibration. Local reports can contain paths; redact them before sharing.
 
-Download the Windows ZIP, checksum list and detached signature from the official release. Use the verifier from this repository or verify the signature with OpenSSL and compare the ZIP digest. The signature covers the checksum list, not an Authenticode publisher identity. Pulse checks its packaged runtime files against a manifest embedded in the launcher. A modified launcher would not be a trusted verifier: check the ZIP before running it.
-
-This is a Windows binary distribution. The original Pulse source tree, personal data and developer machine backups are not included. Historical releases and third-party software retain their original terms. No guarantee of FPS, compatibility or absolute tamper resistance is implied.
+[Third-party components](THIRD_PARTY_NOTICES.md) retain their licenses. No frame rate, compatibility or absolute tamper resistance is guaranteed. Extract updates into a new folder. [Previous version: 4.3.9](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.9).

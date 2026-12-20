@@ -1,8 +1,8 @@
-# ACE VR Pulse 4.3.19
+# ACE VR Pulse 4.3.21
 
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · English / [Français](README.fr.md)
 
-[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.19/ACE-VR-Pulse-4.3.19-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.19) · [Verify your download](PUBLICATION.md)
+[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.21/ACE-VR-Pulse-4.3.21-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.21) · [Verify your download](PUBLICATION.md)
 
 Pulse prepares OpenXR sessions for Assetto Corsa EVO. It detects your CPU, GPU, memory and headset resolution, then suggests a rendering profile and a frame rate target. By default, the target follows the active headset refresh rate. Actual performance depends on your hardware, settings and the scene.
 
@@ -15,6 +15,10 @@ Pulse prepares OpenXR sessions for Assetto Corsa EVO. It detects your CPU, GPU, 
 **Using 4.3.13 or earlier?** Download the Windows ZIP above once. Extract into a fresh folder and open the new executable. Starting with 4.3.14, Pulse checks GitHub at startup and on **Refresh**. When a newer stable build is available, close EVO, restore any pending session and choose **Update now**. Pulse verifies the signed checksums before opening the new version.
 
 **Beta log collection is off by default.** Enable it before a test under **Settings**. Export up to five recorded sessions to one local file. Review it before sharing; Pulse does not upload it. [Illustrated instructions](docs/first-run.md#optional-beta-diagnostics).
+
+## EVO not found or version.dll conflict?
+
+Pulse skips disconnected Steam libraries. If necessary, choose **Locate EVO** and select **AssettoCorsaEVO.exe**. For a conflicting **version.dll** in the game folder, choose **Review conflict**. Pulse only moves the file after confirmation and backup verification. This can disable another mod. [See the illustrated recovery steps](docs/first-run.md#installation-recovery).
 
 ## First launch
 

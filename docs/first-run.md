@@ -1,6 +1,6 @@
-# Your first VR profile · Pulse 4.3.19
+# Your first VR profile · Pulse 4.3.21
 
-[Français](premier-lancement.md) · [Download for Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.19/ACE-VR-Pulse-4.3.19-win-x64.zip) · [Verify the ZIP](../PUBLICATION.md)
+[Français](premier-lancement.md) · [Download for Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.21/ACE-VR-Pulse-4.3.21-win-x64.zip) · [Verify the ZIP](../PUBLICATION.md)
 
 **Start with Adaptive balance. Test where you actually drive. Keep the settings you tested, not a suggestion you haven't tried.**
 
@@ -36,7 +36,7 @@ If you prefer smoother driving over detail, try **Performance first**. For sharp
 
 ![Advanced: Adaptive balance selected above the other rendering modes](images/profiles-en.png)
 
-*4.3.19 display note: the Hardcore description still says “no learning”. The mode does learn, with smaller changes that prioritize quality.*
+*4.3.21 display note: the Hardcore description still says “no learning”. The mode does learn, with smaller changes that prioritize quality.*
 
 ## 4. Set the target and drive
 
@@ -89,6 +89,21 @@ The file contains up to five recorded sessions with UTC times, hardware, VR sett
 ### Future updates
 
 Close EVO and restore any pending session. Click **Refresh**. If **Update now** appears at the bottom, select it. Pulse checks the signed download and restarts. If GitHub cannot be reached, check the [release page](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/latest) manually.
+
+## Installation recovery
+
+**Missing drive or greyed-out controls:** close EVO and the detailed settings window. Select **Refresh**. Pulse skips offline Steam libraries. If the game itself is on the missing drive, reconnect it. Otherwise choose **Locate EVO** and select the installed **AssettoCorsaEVO.exe**. Pulse remembers the folder without editing Steam.
+
+**Conflict with version.dll:**
+
+1. Select **Review conflict** on the main screen. Review the game path, reported product, verified signer if available and SHA-256. A filename alone cannot identify a mod. The screenshot uses a sample file.
+2. **Cancel** if you need the other mod or are unsure. Never remove a Windows system DLL.
+3. If you agree to disable the loader, select **Back up and quarantine**. Pulse verifies a copy of the game folder’s version.dll before removing the original. It does not move other files.
+4. Accept **Set up this PC** if offered. Otherwise use **VR modules → Set up this PC** if Cheeky is missing. Refresh and launch EVO in VR.
+
+![Review a sample loader before choosing Cancel or Back up and quarantine](images/repair-en.png)
+
+To undo this, close EVO and open **Advanced → Detailed settings → Désinstallation → Quarantaine**. Select the corresponding Pulse entry and click **Restaurer**. Restoring the loader may bring the conflict back. A changed backup or an existing file at the destination prevents restoration.
 
 ### If something goes wrong
 

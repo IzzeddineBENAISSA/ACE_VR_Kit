@@ -1,6 +1,6 @@
-# Ton premier profil VR · Pulse 4.3.19
+# Ton premier profil VR · Pulse 4.3.21
 
-[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.19/ACE-VR-Pulse-4.3.19-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
+[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.21/ACE-VR-Pulse-4.3.21-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
 
 **Commence en Équilibre adaptatif. Teste sur ton parcours habituel. Garde le réglage que tu as essayé, pas une proposition encore jamais testée.**
 
@@ -36,7 +36,7 @@ Si la fluidité passe avant les détails, essaie **Marge de fluidité**. Pour mi
 
 ![Avancé : Équilibre adaptatif sélectionné dans les modes de rendu](images/profiles-fr.png)
 
-*Note pour la 4.3.19 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
+*Note pour la 4.3.21 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
 
 ## 4. Régler la cible et rouler
 
@@ -89,6 +89,21 @@ Le fichier regroupe jusqu’à cinq sessions avec heure UTC, matériel, réglage
 ### Prochaines mises à jour
 
 Ferme EVO et restaure toute session en attente. Clique sur **Actualiser**. Si **Mettre à jour maintenant** apparaît en bas, clique dessus. Pulse vérifie le téléchargement signé puis redémarre. Si GitHub est inaccessible, consulte la [page des versions](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/latest).
+
+## Dépannage
+
+**Lecteur absent ou options grisées :** ferme EVO et les réglages détaillés. Clique sur **Actualiser**. Pulse ignore les bibliothèques Steam déconnectées. Si le jeu est sur le disque absent, reconnecte-le. Sinon, clique sur **Localiser EVO** et sélectionne **AssettoCorsaEVO.exe** dans le dossier du jeu. Pulse mémorise ce chemin sans modifier Steam.
+
+**Conflit avec version.dll :**
+
+1. Clique sur **Examiner le conflit**. Vérifie le chemin, le produit déclaré, le signataire s’il est disponible et l’empreinte SHA-256. Le nom du fichier ne suffit pas à identifier le mod. La capture montre un fichier de démonstration.
+2. Clique sur **Annuler** si tu as besoin de ce mod ou en cas de doute. Ne supprime jamais une DLL système de Windows.
+3. Si tu acceptes de désactiver ce chargeur, clique sur **Sauvegarder et mettre en quarantaine**. Pulse vérifie la copie avant de retirer uniquement version.dll du dossier du jeu.
+4. Accepte **Préparer ce PC** si Pulse le propose. Sinon, si Cheeky manque, ouvre **Modules VR → Préparer ce PC**. Actualise puis lance EVO en VR.
+
+![Vérification d’un chargeur de démonstration avant la mise en quarantaine](images/repair-fr.png)
+
+Pour revenir en arrière, ferme EVO et ouvre **Avancé → Réglages détaillés → Désinstallation → Quarantaine**. Sélectionne l’entrée Pulse correspondante et clique sur **Restaurer**. Restaurer le fichier peut réintroduire le conflit. Une sauvegarde modifiée ou un fichier déjà présent à la destination bloque la restauration.
 
 ### En cas de problème
 

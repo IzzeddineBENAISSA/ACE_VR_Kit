@@ -1,0 +1,68 @@
+# Your first VR profile · Pulse 4.3.13
+
+[Français](premier-lancement.md) · [Download for Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.13/ACE-VR-Pulse-4.3.13-win-x64.zip) · [Verify the ZIP](../PUBLICATION.md)
+
+**Start with Adaptive balance. Test where you actually drive. Keep the settings you tested, not a suggestion you haven't tried.**
+
+The screenshots use a Dream Air at 72 Hz. Your headset, resolution and target may differ. Do not copy the example crop or density.
+
+## 1. Start Pulse
+
+1. Install EVO in Steam. Start Steam and your headset software, select the correct OpenXR runtime and wake the headset. Close EVO.
+2. Download the **Windows x64 ZIP**, not **Code → Download ZIP**. [Check the signature and checksum](../PUBLICATION.md). Extract the entire folder outside the game directory, into a new folder.
+3. Run **ACE-VR-Pulse.exe** normally. Switch languages under **Paramètres → English**. Check the headset and GPU at the top. An empty **Last session** is normal.
+
+![Home screen: detected headset and GPU, target, FPS monitoring and Launch EVO in VR](images/home-en.png)
+
+## 2. Prepare this PC once
+
+Open **VR modules → Set up this PC**. Review the installation prompt. If the required components are already ready, skip installation. If prompted to initialize EVO in VR, launch once, wait for the main menu, exit normally and return to Pulse.
+
+On a compatible RTX setup, enable **Cheeky** and **VR menu and eye tracking** if you use gaze tracking. Calibrate in the headset software. Leave **DLSS 5 NR** off for your first test. You do not need NR to use Cheeky.
+
+![VR modules: setup button at the bottom, Cheeky on and NR off](images/modules-en.png)
+
+## 3. Choose a starting point
+
+Under **Advanced**, choose **Adaptive balance**. Leave **3D settings** on **Profile**. Keep **FPS monitoring** on in the main window.
+
+If you prefer smoother driving over detail, try **Performance first**. For sharper distant objects, try **Clarity first**. Each mode has a separate history. Stay with one mode throughout a test series.
+
+![Advanced: Adaptive balance selected above the other rendering modes](images/profiles-en.png)
+
+*4.3.13 display note: the Hardcore description still says “no learning”. The mode does learn, with smaller changes that prioritize quality.*
+
+## 4. Set the target and drive
+
+In **Settings**, leave **FPS target → Auto** and confirm the active Hz. Turn **Automatic learning** on. Choose **Online Free Roam**, **Solo Free Roam** or **Track** to match your test.
+
+![Settings: Auto follows the headset, learning is on, Online Free Roam is selected](images/settings-en.png)
+
+1. Select **Done → Launch EVO in VR**. Keep Pulse open. For online Free Roam, join a busy server rather than testing on an empty track.
+2. Drive for **at least three minutes** after loading. Repeat the same route, car, weather and traffic conditions as closely as possible. Do not change graphics, crop, modules or refresh rate between runs.
+3. Exit EVO normally. Wait for Pulse to restore the session and show the result. Changes apply **on the next launch**, not mid-drive.
+
+## 5. Read the result and keep the right test
+
+Hover over the learning card **ⓘ** in **Settings**. It shows the number of runs analyzed, stability, target, latest diagnosis and next change. **0/2 is not a session counter.**
+
+| What you see | What to do |
+| --- | --- |
+| 0/2 with a proposed change | Run the same test again. If density says 77% → 75%, the completed run used 77%. Test 75% before keeping it. |
+| Loading or traffic affected the test | Drive longer after spawning. The run can be analyzed without counting as stable. |
+| 1/2 | Repeat with the same settings. |
+| 2/2 | Two qualifying runs met the target. Check comfort and clarity before saving. |
+| Paused | Read the reason. Check monitoring, headset Hz and mode. Quad views and frame generation are excluded. |
+
+**With EVO closed**, check the **Last valid test** date and density. If satisfied, choose **Keep this test and turn learning off**, then confirm. Pulse backs up the EVO VR profile, writes the **last tested** graphics and FPS settings once and disables learning. Simply switching learning off does **not** save the test.
+
+![Illustrative completion screen using a demo profile: 2/2 and the Keep this test button](images/final-en.png)
+
+*Example only: the final screenshot uses a demo profile, not a performance benchmark.* Launch once more on your usual route to check the result. If your headset, target or driving conditions change, start a new series with learning on.
+
+### If something goes wrong
+
+- **Hz unknown:** start the headset software, wake the headset, return to Pulse and select **Refresh**. On Dream Air, change 72/90 Hz in Pimax Play if necessary.
+- **No Cheeky menu:** focus EVO on the desktop and press **F8**. Check **Stereo / Gaze → Eye Tracking Ready**. **Ctrl + F2** opens Toolkit.
+- **Interrupted session:** close EVO and use **Restore session** before relaunching. If Pulse says a test expired, repeat it instead of overwriting newer settings.
+- **Security alert:** stop, keep protection enabled and [check the package](../PUBLICATION.md). Do not add an exclusion.

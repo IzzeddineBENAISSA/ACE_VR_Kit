@@ -1,0 +1,68 @@
+# Ton premier profil VR · Pulse 4.3.13
+
+[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.13/ACE-VR-Pulse-4.3.13-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
+
+**Commence en Équilibre adaptatif. Teste sur ton parcours habituel. Garde le réglage que tu as essayé, pas une proposition encore jamais testée.**
+
+Les captures montrent un Dream Air à 72 Hz. Ton casque peut avoir une autre fréquence. Ne recopie pas les valeurs de densité ou de recadrage des exemples.
+
+## 1. Démarrer Pulse
+
+1. Installe EVO via Steam. Ouvre Steam et le logiciel du casque, active le bon environnement OpenXR et allume le casque. Ferme EVO.
+2. Télécharge le **ZIP Windows x64**, pas **Code → Download ZIP**. [Vérifie la signature et l’empreinte](../PUBLICATION.md). Extrais tout le contenu dans un nouveau dossier, hors du jeu.
+3. Lance **ACE-VR-Pulse.exe** normalement. Vérifie le casque et la carte graphique en haut de l’écran. Au premier lancement, le panneau **Dernière session** est vide : c’est normal.
+
+![Accueil : casque et GPU détectés, objectif, suivi des FPS et bouton de lancement](images/home-fr.png)
+
+## 2. Préparer le PC une seule fois
+
+Ouvre **Modules VR → Préparer ce PC**. Vérifie les composants proposés avant de confirmer. Si les modules nécessaires sont déjà prêts, passe à la suite. Si Pulse propose d’initialiser EVO en VR, lance le jeu une fois, attends le menu principal, quitte normalement et reviens dans Pulse.
+
+Avec une RTX compatible, active **Cheeky** et **Menu VR et suivi du regard** si tu utilises le suivi oculaire. Calibre-le dans le logiciel du casque. Laisse **DLSS 5 NR** désactivé pour ce premier essai : Cheeky fonctionne sans NR.
+
+![Modules VR : bouton Préparer ce PC en bas, Cheeky activé et NR désactivé](images/modules-fr.png)
+
+## 3. Choisir le profil de départ
+
+Dans **Avancé**, sélectionne **Équilibre adaptatif**. Laisse les **Réglages 3D** sur **Profil**. Sur l’accueil, garde le **Suivi des FPS** activé.
+
+Si la fluidité passe avant les détails, essaie **Marge de fluidité**. Pour mieux distinguer les objets éloignés, essaie **Netteté prioritaire**. Chaque mode a son propre historique : garde le même pendant toute la série.
+
+![Avancé : Équilibre adaptatif sélectionné dans les modes de rendu](images/profiles-fr.png)
+
+*Note pour la 4.3.13 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
+
+## 4. Régler la cible et rouler
+
+Dans **Paramètres**, laisse **Cible FPS → Auto** et vérifie les Hz actifs. Active **Apprentissage automatique**. Sélectionne le scénario qui correspond à ton essai : **Free Roam en ligne**, **Free Roam solo** ou **Circuit**.
+
+![Paramètres : cible Auto, apprentissage activé et Free Roam en ligne sélectionné](images/settings-fr.png)
+
+1. Clique sur **Terminé → Lancer EVO en VR**. Laisse Pulse ouvert. Pour le Free Roam en ligne, rejoins un serveur fréquenté plutôt qu’un circuit vide.
+2. Roule **au moins trois minutes** après le chargement. Reprends la même voiture, le même parcours et des conditions de météo et de trafic comparables. Ne change ni les graphismes, ni le recadrage, ni les modules, ni la fréquence entre les essais.
+3. Quitte EVO normalement. Attends que Pulse restaure la session et affiche le bilan. Les ajustements s’appliquent **au prochain lancement**, pas en roulant.
+
+## 5. Lire le résultat et conserver le bon essai
+
+Dans **Paramètres**, survole le bloc d’apprentissage **ⓘ**. Tu verras les sessions analysées, la stabilité, la cible, le diagnostic et la prochaine modification. **0/2 ne signifie pas zéro session analysée.**
+
+| Affichage | Que faire ? |
+| --- | --- |
+| 0/2 avec une modification proposée | Relance le même essai. Si la densité passe de 77 à 75 %, tu viens de tester 77 %. Essaie 75 % avant de le conserver. |
+| Chargements ou apparition de véhicules | Roule plus longtemps après ton arrivée. Un essai analysé peut être écarté du calcul de stabilité. |
+| 1/2 | Recommence avec les mêmes réglages. |
+| 2/2 | Deux essais comparables ont tenu la cible. Vérifie aussi le confort et la netteté. |
+| En pause | Lis la raison affichée. Vérifie le suivi des FPS, les Hz et le mode. Le Quad-view et la génération d’images sont exclus. |
+
+**EVO fermé**, vérifie la date et la densité du **dernier essai validé**. Si le résultat te convient, clique sur **Garder l’essai et désactiver l’apprentissage**, puis confirme. Pulse sauvegarde ton ancien profil VR, écrit une fois dans EVO les réglages 3D et FPS **réellement testés**, puis désactive l’apprentissage. Couper seulement l’interrupteur **n’enregistre pas** l’essai.
+
+![Exemple de fin d’apprentissage sur un profil de démonstration : 2/2 et bouton pour garder l’essai](images/final-fr.png)
+
+*La dernière capture utilise un profil de démonstration. Ce n’est pas un résultat de performance.* Relance une dernière fois sur ton parcours habituel pour vérifier le résultat. Si tu changes de casque, de cible ou de type de parcours, réactive l’apprentissage pour une nouvelle série.
+
+### En cas de problème
+
+- **Hz non lus :** ouvre le logiciel du casque, réveille le casque, reviens dans Pulse puis clique sur **Actualiser**. Pour le Dream Air, change les 72/90 Hz dans Pimax Play si nécessaire.
+- **Menu Cheeky absent :** clique dans la fenêtre EVO sur le bureau puis appuie sur **F8**. Vérifie **Stereo / Gaze → Eye Tracking Ready**. **Ctrl + F2** ouvre Toolkit.
+- **Session interrompue :** ferme EVO puis utilise **Restaurer la session** avant de relancer. Si un essai a expiré, refais-le pour ne pas écraser des réglages plus récents.
+- **Alerte antivirus :** arrête le lancement, garde la protection active et [vérifie le paquet](../PUBLICATION.md). N’ajoute pas d’exclusion.

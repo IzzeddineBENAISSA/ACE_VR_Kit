@@ -1,10 +1,14 @@
-# ACE VR Pulse 4.3.10
+# ACE VR Pulse 4.3.13
 
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · English / [Français](README.fr.md)
 
-[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.10/ACE-VR-Pulse-4.3.10-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.10) · [Verify your download](PUBLICATION.md)
+[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.13/ACE-VR-Pulse-4.3.13-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.13) · [Verify your download](PUBLICATION.md)
 
 Pulse prepares OpenXR sessions for Assetto Corsa EVO. It detects your CPU, GPU, memory and headset resolution, then suggests a rendering profile and a frame rate target. By default, the target follows the active headset refresh rate. Actual performance depends on your hardware, settings and the scene.
+
+[**Start here: illustrated first-run guide**](docs/first-run.md) · [Guide illustré en français](docs/premier-lancement.md)
+
+![Pulse dashboard](docs/images/home-en.png)
 
 ## First launch
 
@@ -12,29 +16,29 @@ Pulse prepares OpenXR sessions for Assetto Corsa EVO. It detects your CPU, GPU, 
 2. Download the **Windows x64 ZIP** above, not GitHub's source archive. [Verify the signature and checksum](PUBLICATION.md), then extract the entire folder to a new location outside the game directory.
 3. Close EVO, leave Steam open and start **ACE-VR-Pulse.exe** as a normal user. Select **Paramètres → English** to switch the interface. The separate legacy tools are in French.
 4. Open **VR modules → Set up this PC**. Review the Windows prompt. Pulse bundles Visual C++ x64, OpenXR Toolkit 1.3.2, Le Dour 0.5.0 and Cheeky 0.7.0 for RTX. The installers register shared OpenXR layers. Cheeky's official components use a test certificate; the modified bridge is built separately. Pulse does not replace NVIDIA DLLs.
-5. If asked to initialize VR, wait for the game menu and exit EVO. Choose **Balanced → Launch EVO in VR**. Keep Pulse open until the game exits. After an interrupted launch, use **Restore session** before starting again.
+5. If asked to initialize VR, wait for the game menu and exit EVO. Choose **Adaptive balance → Launch EVO in VR**. Keep Pulse open until the game exits. After an interrupted launch, use **Restore session** before starting again.
 
 ## Choose a rendering mode
 
 | Mode | When to use it |
 | --- | --- |
-| Balanced | Start here for hardware-based settings and automatic learning. |
-| Speed | Leave more room for demanding scenes by reducing rendering load. |
-| Detail | Favor sharper distant objects. |
+| Adaptive balance | Start here for hardware-based settings and automatic learning. |
+| Performance first | Leave more room for demanding scenes by reducing rendering load. |
+| Clarity first | Favor sharper distant objects. |
 | Hardcore | Prefer full-density DLAA where supported, otherwise Quality upscaling. The frame rate may fall below target. |
-| Custom | Reuse the graphics and VR changes you applied in EVO. Learning is paused. |
+| Custom | Reuse the graphics and VR changes you applied in EVO. Learning applies temporary adjustments. |
 | Native quad views | Use EVO and runtime support without stacking DLSS or Toolkit cropping. |
 | Cheeky FG ×2 | Experimental interpolation, not twice the native frame rate. Repeated exceptions have occurred on EVO 0.10.2. |
 
 **Per-profile 3D settings:** Advanced → 3D settings offers per-mode Volumetrics, Veil, Mirror view distance and Ground quality controls. Profile preserves the original value. Save applies your choices at the next managed launch. Use profile for all → Save clears this mode’s overrides. The protected game-settings mode remains read-only. No executable, game assets or collision settings are patched.
 
-**Custom rendering mode:** start a preset and apply a graphics or VR change in EVO. Pulse saves one local Custom profile with the original preset’s values plus your edits. It automatically selects Custom on subsequent launches, even after restarting the PC. A later applied change updates that profile. Picking another preset manually keeps Custom available. Opening or canceling settings does not create a profile. FPS monitoring is optional. Learning never retunes Custom. With learning switched off, Pulse continues to leave the EVO profile untouched.
+**Custom rendering mode:** start a preset and apply a graphics or VR change in EVO. Pulse saves one local Custom profile with the original preset’s values plus your edits. It automatically selects Custom on subsequent launches, even after restarting the PC. A later applied change updates that profile. Picking another preset manually keeps Custom available. Opening or canceling settings does not create a profile. FPS monitoring is optional. Temporary learning adjustments leave the saved Custom baseline intact. With learning switched off, Pulse continues to leave the EVO profile untouched.
 
 ### Frame rate and learning
 
 Click the target gauge or go to **Settings → FPS target**. Auto keeps EVO's frame limits if the refresh rate is unknown. A manual selection is saved per headset and runtime. If Dream Air exposes only one rate, select 72 or 90 Hz in Pimax Play and click Refresh. Pulse uses the current mode while a change is pending.
 
-**Targeted learning:** choose Online Free Roam, Solo Free Roam or Track in Settings before launch. The first valid test sets the reference if you have not selected one. Balanced now learns with Cheeky (VR and desktop menus, not FG ×2). Keep the same car, route, weather and traffic for each three-minute test; use a busy server for online Free Roam. Select the matching scenario when switching: Pulse cannot predict which server you will join. Measurements and adjustments are separate. A likely CPU limit affects scene detail and visibility settings, not density; a likely GPU limit reduces reflections and shadows before resolution. Ambiguous results are held. When satisfied, use **Keep this test and turn learning off** to back up your profile and apply the last tested 3D/FPS settings once, not the next proposal. Simply switching learning off never writes game settings.
+**Targeted learning:** choose Online Free Roam, Solo Free Roam or Track in Settings before launch. The first valid test sets the reference if you have not selected one. The five stereo modes learn separately by hardware, headset, target, modules and scenario. Native quad views and frame generation are excluded. Keep the same car, route, weather and traffic for each three-minute test; use a busy server for online Free Roam. Select the matching scenario when switching: Pulse cannot predict which server you will join. Measurements and adjustments are separate. A likely CPU limit affects scene detail and visibility settings, not density; a likely GPU limit adjusts density first, then DLSS where supported. Hover over the learning card for the last diagnosis and next change. The 0/2 counter tracks consecutive stable runs, not total sessions. Ambiguous results are held. When satisfied, use **Keep this test and turn learning off** to back up your profile and apply the last tested 3D/FPS settings once, not the next proposal. Simply switching learning off never writes game settings.
 
 Monitoring counts OpenXR submissions, not physical display refreshes. Turning monitoring off stops new learning and leaves refresh rate control to the runtime. Turn off **Automatic learning** to keep your in-game graphics settings untouched.
 
@@ -42,16 +46,16 @@ Monitoring counts OpenXR submissions, not physical display refreshes. Turning mo
 
 - **Ctrl + F2** opens OpenXR Toolkit in the headset.
 - **F8** opens Cheeky when the EVO desktop window has focus. In **VR modules**, enable **Cheeky** and **VR menu and eye tracking**. Turn the latter off for a desktop-only menu.
-- **4.3.10 limitation:** for Cheeky without NR, start with Balanced. Advanced stereo presets and Custom profiles based on them can suppress F8 when NR is off, even when Cheeky is checked.
+- Cheeky and VR gaze work without DLSS 5 NR on compatible stereo presets, including Custom. Native quad views and frame generation are separate modes.
 - Authorize and calibrate eye tracking in your headset software. Check **Stereo / Gaze → Eye Tracking Ready: Yes**. In protected mode, also enable gaze in EVO.
 
 **Custom + eye tracking:** with Cheeky VR, Pulse temporarily enables EVO’s gaze action for a Custom preset captured without gaze. It does not turn native VRS back on or replace the saved preference. In protected mode, your in-game settings are still read-only.
 
-**Free Roam eye tracking:** Balanced with Cheeky VR uses Full crop search and retains confirmed eye mapping until views or dimensions change. Check F8 → Diagnostics after joining: Eye tracking: Yes, Stereo alignment: OpenXR, Eye mapping: Active. If the scene changes without a change in view dimensions and alignment is wrong, use Stereo / Gaze → Recalibrate now. Valid vertical FOV edits in Toolkit no longer block recovery, including affected 4.3.4 sessions.
+**Free Roam eye tracking:** Adaptive balance with Cheeky VR uses Full crop search and retains confirmed eye mapping until views or dimensions change. Check F8 → Diagnostics after joining: Eye tracking: Yes, Stereo alignment: OpenXR, Eye mapping: Active. If the scene changes without a change in view dimensions and alignment is wrong, use Stereo / Gaze → Recalibrate now. Valid vertical FOV edits in Toolkit no longer block recovery, including affected 4.3.4 sessions.
 
-**DLSS 5 NR and profile memory:** In VR modules, turn on Cheeky, VR menu and eye tracking, then DLSS 5 NR. The optional switch is off on new installs. It requests a single foveated Cheeky pass before upscaling on stereo profiles, including Speed, not in Quad-view or FG ×2. NVIDIA-signed NR runtime and active DLSS required. This is not the native EVO NR toggle. FPS may decrease. Pulse distinguishes requested from confirmed processing using this launch’s Cheeky log. It remembers the last valid rendering profile across restarts. Turning off learning temporarily uses the game profile without forgetting the selection.
+**DLSS 5 NR and profile memory:** In VR modules, turn on Cheeky, VR menu and eye tracking, then DLSS 5 NR. The optional switch is off on new installs. It requests a single foveated Cheeky pass before upscaling on stereo profiles, including Performance first, not in Quad-view or FG ×2. NVIDIA-signed NR runtime and active DLSS required. This is not the native EVO NR toggle. FPS may decrease. Pulse distinguishes requested from confirmed processing using this launch’s Cheeky log. It remembers the last valid rendering profile across restarts. Turning off learning temporarily uses the game profile without forgetting the selection.
 
-**Vertical crop:** in Balanced, the Top and Bottom sliders under the Le Dour helmet switch remain available with the visor on or off. Each percentage is the amount removed above or below the horizon. Set both to 0% for an uncropped vertical view; Reset restores the original framing. The choice is saved per headset/runtime. Toolkit applies it on the next launch; shared Le Dour settings stay unchanged.
+**Vertical crop:** in Adaptive balance, the Top and Bottom sliders under the Le Dour helmet switch remain available with the visor on or off. Each percentage is the amount removed above or below the horizon. Set both to 0% for an uncropped vertical view; Reset restores the original framing. The choice is saved per headset/runtime. Toolkit applies it on the next launch; shared Le Dour settings stay unchanged.
 
 **OBS:** Pulse now keeps the installed and enabled OpenXR Mirror Capture layer in stereo VR launches. Restart EVO from this version, then use the existing OpenXR Mirror Capture source in OBS. This does not install plugins or change OBS scenes, recording or streaming settings. The mirror is not forced into quad views.
 

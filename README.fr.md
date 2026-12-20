@@ -1,11 +1,15 @@
-# ACE VR Pulse 4.3.10
+# ACE VR Pulse 4.3.13
 
 [English](README.md) · Français
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · Français / English
 
-[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.10/ACE-VR-Pulse-4.3.10-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.10) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
+[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.13/ACE-VR-Pulse-4.3.13-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.13) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
 
 Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cible FPS** suit la fréquence active du casque. Le niveau de performance réel dépend de la scène et du matériel. L’application détecte le CPU, la mémoire, le GPU associé au casque et la résolution recommandée par œil. Elle ne remplace pas les DLL NVIDIA du jeu.
+
+[**Commencer ici : guide illustré de première utilisation**](docs/premier-lancement.md) · [English guide](docs/first-run.md)
+
+![Accueil de Pulse](docs/images/home-fr.png)
 
 ## Nouveau PC · installation complète
 
@@ -44,7 +48,7 @@ Si une version 4.3.1 à 4.3.8 était déjà configurée, il suffit de lancer **l
 
 Il existe un seul profil Personnalisé local par utilisateur Windows. Il devient sélectionnable après une modification réelle détectée. Pulse conserve les paramètres graphiques et VR reconnus, pas les identifiants d’écran ni les capacités matérielles. Une limite FPS modifiée dans EVO reste prioritaire ; sinon, la cible de Pulse continue de s’appliquer. Les modules compatibles sont réévalués au lancement. Les réglages F8 et Toolkit sont indépendants du profil vidéo EVO.
 
-Le suivi FPS n’est pas obligatoire. L’apprentissage ne modifie pas le profil Personnalisé. Si vous coupez complètement l’apprentissage dans Paramètres, **Réglages du jeu** reste prioritaire : Pulse ne réécrit pas le profil VR et conserve votre dernier mode pour la réactivation.
+Le suivi FPS n’est pas obligatoire. Les ajustements temporaires ne remplacent pas le profil Personnalisé enregistré. Si vous coupez complètement l’apprentissage dans Paramètres, **Réglages du jeu** reste prioritaire : Pulse ne réécrit pas le profil VR et conserve votre dernier mode pour la réactivation.
 
 ## OBS · OpenXR Mirror Capture
 
@@ -52,7 +56,7 @@ Pour les profils VR stéréo, Pulse conserve automatiquement la couche OpenXR Mi
 
 Utilisez la source **OpenXR Mirror Capture** dans OBS. Pulse ne fournit pas le [plugin OBS Mirror](https://github.com/Jabbah/OpenXR-Layer-OBSMirror), ne modifie pas les scènes et ne démarre ni diffusion ni enregistrement. La configuration Windows, les désactivations explicites et le mode Quad-view restent respectés. La compatibilité de la capture a été vérifiée en stéréo, pas en Quad-view.
 
-## Réglages 3D par profil · 4.3.10
+## Réglages 3D par profil · 4.3.13
 
 Dans **Avancé → Réglages 3D**, choisissez les effets volumétriques, le voile lumineux (Veil), la distance des rétroviseurs et la qualité du sol. Le panneau affiche les valeurs prévues au lancement, pas une mesure de FPS. Les choix sont conservés séparément pour chaque mode.
 
@@ -65,7 +69,7 @@ Dans **Avancé → Réglages 3D**, choisissez les effets volumétriques, le voil
 
 Dans **Modules VR**, activez **Cheeky**, **Menu VR et suivi du regard**, puis **DLSS 5 NR · Neural Rendering**. Lancez EVO depuis Pulse. Le choix reste enregistré. Il est désactivé par défaut sur un nouveau PC.
 
-- Fonctionne en **Équilibre**, **Marge de fluidité**, **Netteté prioritaire** et **Hardcore**. NR est suspendu en Quad-view et en FG ×2. En dehors d’Équilibre, Pulse ne charge Cheeky dans ces profils stéréo que lorsque le NR est demandé et disponible.
+- Fonctionne en **Équilibre**, **Marge de fluidité**, **Netteté prioritaire** et **Hardcore**. NR est suspendu en Quad-view et en FG ×2. Cheeky et le suivi du regard fonctionnent sans NR en stéréo compatible, y compris en Personnalisé.
 - Pulse utilise le NR expérimental de Cheeky en une passe fovéale avant le DLSS SR, et non le NR natif d’EVO. Le style, l’intensité et l’échelle de travail existants sont conservés. Une carte RTX, le DLSS et un module NR signé par NVIDIA sont nécessaires. Pulse ne fournit ni ne remplace les DLL NVIDIA. Le NR peut réduire les FPS.
 - **NR demandé** signifie que Pulse a configuré la session. **NR confirmé** signifie que le journal de Cheeky signale au moins une évaluation Direct3D 12 pour ce lancement. Cela ne garantit pas la cadence ni un suivi oculaire continu. Si le signal manque, vérifiez **F8 → Diagnostics**. L’apprentissage en Équilibre est séparé avec et sans NR.
 - **Réglages du jeu** : Pulse n’écrit pas le profil vidéo. Activez le DLSS et laissez le NR natif et la génération d’images désactivés dans EVO pour éviter les conflits.
@@ -93,10 +97,10 @@ Dans **Équilibre → Réglages de la session**, les curseurs **Haut** et **Bas*
 
 ## Apprentissage ciblé : choisir un essai représentatif
 
-Dans **Paramètres → Apprentissage automatique**, sélectionnez **Free Roam en ligne**, **Free Roam solo** ou **Circuit** avant le lancement. Sinon, le premier essai valide fixe la référence. L’apprentissage fonctionne en **Équilibre** avec le suivi FPS, y compris avec le menu Cheeky sur le bureau ou dans le casque. Le mode FG ×2 n’est pas utilisé.
+Dans **Paramètres → Apprentissage automatique**, sélectionnez **Free Roam en ligne**, **Free Roam solo** ou **Circuit** avant le lancement. Sinon, le premier essai valide fixe la référence. Les cinq modes stéréo ont chacun leur historique. L’apprentissage nécessite le suivi FPS, y compris avec le menu Cheeky sur le bureau ou dans le casque. Le mode FG ×2 n’est pas utilisé.
 
 1. Pour le Free Roam, choisissez un serveur chargé. Répétez au moins trois minutes au volant dans des conditions comparables : même voiture, parcours, météo, trafic et cible FPS. Évitez les pauses prolongées : le HUD peut aussi être affiché à l’arrêt. Un circuit vide ne permet pas de prédire les FPS sur un serveur chargé.
-2. Quittez le jeu. Pulse présente le bilan ; survolez le diagnostic pour les mesures. Au prochain lancement, un seul palier peut changer. En cas de limite CPU probable, Pulse cible les détails du décor et des voitures, puis la distance de vue et les rétroviseurs, sans baisser la densité. En cas de limite GPU probable, il réduit les reflets et effets volumétriques, puis les ombres et la résolution des rétroviseurs, avant la densité si nécessaire. Les paliers déjà au minimum sont sautés. Une marge stable permet de remonter progressivement la qualité.
+2. Quittez le jeu. Dans Paramètres, survolez le bloc d’apprentissage pour lire le diagnostic et la prochaine adaptation. 0/2 compte les essais stables consécutifs, pas les sessions analysées. En cas de limite CPU, Pulse ajuste le détail global puis la distance de vue. En cas de limite GPU, il ajuste la densité puis, si le mode le permet, le DLSS.
 3. Répétez le même test jusqu’à satisfaction. **Garder l’essai et désactiver l’apprentissage** sauvegarde le profil VR puis enregistre une fois dans EVO les réglages 3D et FPS du dernier essai validé pour ce scénario, et non le prochain ajustement. Confirmation requise. L’ancien profil reste sous `%LOCALAPPDATA%\ACE_VR_Kit\pulse\saved-profiles`. Si vous avez modifié le profil entre-temps, la sauvegarde est refusée : refaites un test. **L’interrupteur seul n’écrit rien dans le jeu.**
 
 Les apprentissages sont séparés par scénario, configuration matérielle, cible FPS et variante de Cheeky. **Si vous changez de scénario, sélectionnez-le avant de lancer EVO** : Pulse ne peut pas savoir à l’avance quel serveur vous allez rejoindre. Une session hors scénario ou mélangeant plusieurs catégories ne remplace pas l’essai de référence. La voiture, la météo et la densité du trafic restent à contrôler par le joueur.
@@ -108,7 +112,7 @@ Le diagnostic est une estimation, pas une mesure directe du temps GPU. Le lanceu
 | Mode | Usage |
 |---|---|
 | Équilibre adaptatif | Réglages selon le matériel, puis ajustements CPU ou GPU entre les essais éligibles. |
-| Personnalisé | Derniers réglages appliqués dans EVO à partir d’un préréglage, sans réajustement automatique. |
+| Personnalisé | Derniers réglages appliqués dans EVO à partir d’un préréglage, avec ajustements temporaires. |
 | Marge de fluidité | Densité réduite pour les scènes lourdes. |
 | Netteté prioritaire | Qualité de mise à l’échelle et détails à distance. |
 | Hardcore | DLAA à pleine densité lorsque le matériel le permet, sinon mise à l’échelle Qualité. La fluidité peut descendre sous la cible. |

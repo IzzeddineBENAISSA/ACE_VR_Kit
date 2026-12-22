@@ -1,14 +1,14 @@
-# Verify ACE VR Pulse 4.3.22
+# Verify ACE VR Pulse 4.3.26
 
-**Windows x64** · `ACE-VR-Pulse-4.3.22-win-x64.zip` · 43,594,815 bytes
+**Windows x64** · `ACE-VR-Pulse-4.3.26-win-x64.zip` · 54,878,792 bytes
 
-ZIP SHA-256: `b9683da0b2a74e86f2804ca219bf76108af44b8c38d51444ae3e4943ded8b2a5`
+ZIP SHA-256: `abf2ba5b93da4c716e69c9fc70d401ae566d954ce126c176ecedbee5e687bc1d`
 
 RSA public key fingerprint (SHA-256 of DER SubjectPublicKeyInfo): `5139637f6e8b416abb0c66cfba0e56650953d15dfc29e3874ce8556f52467296`
 
 ## Before running Pulse
 
-Download the Windows ZIP, **SHA256SUMS.txt** and **SHA256SUMS.txt.sig** from the [official release](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.22) into one folder. Get [Verify-Pulse.ps1](Verify-Pulse.ps1) from this repository, not from an unverified archive. It contains the public key and makes no network requests. Run it from that folder:
+Download the Windows ZIP, **SHA256SUMS.txt** and **SHA256SUMS.txt.sig** from the [official release](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.26) into one folder. Get [Verify-Pulse.ps1](Verify-Pulse.ps1) from this repository, not from an unverified archive. It contains the public key and makes no network requests. Run it from that folder:
 
 ```powershell
 .\Verify-Pulse.ps1 -Folder .
@@ -17,7 +17,7 @@ Download the Windows ZIP, **SHA256SUMS.txt** and **SHA256SUMS.txt.sig** from the
 If scripts are restricted, do not disable Windows protections. To check the ZIP alone, compare this result with the SHA-256 above:
 
 ```powershell
-Get-FileHash -LiteralPath .\ACE-VR-Pulse-4.3.22-win-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\ACE-VR-Pulse-4.3.26-win-x64.zip -Algorithm SHA256
 ```
 
 Alternatively, use OpenSSL with the [public key](Pulse-public.pem):
@@ -46,4 +46,4 @@ Pulse checks packaged file sizes and hashes against an embedded manifest at star
 
 The Windows package includes compiled code and embedded PowerShell orchestration, not the original Pulse development tree. It excludes player profiles, backups, logs, learning history, Steam IDs, private keys, game files and replacement NVIDIA DLLs. Cheeky's initial configuration omits machine-specific eye calibration. Local reports can contain paths; redact them before sharing.
 
-[Third-party components](THIRD_PARTY_NOTICES.md) retain their licenses. No frame rate, compatibility or absolute tamper resistance is guaranteed. Extract updates into a new folder. [Previous version: 4.3.21](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.21).
+[Third-party components](THIRD_PARTY_NOTICES.md) retain their licenses. No frame rate, compatibility or absolute tamper resistance is guaranteed. Extract updates into a new folder. [Previous version: 4.3.22](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.22).

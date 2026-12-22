@@ -1,9 +1,9 @@
-# ACE VR Pulse 4.3.22
+# ACE VR Pulse 4.3.26
 
 [English](README.md) · Français
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · Français / English
 
-[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.22/ACE-VR-Pulse-4.3.22-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.22) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
+[**Télécharger Pulse pour Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.26/ACE-VR-Pulse-4.3.26-win-x64.zip) · [Release et signature](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.26) · [Vérifier le téléchargement](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/blob/main/PUBLICATION.md)
 
 Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cible FPS** suit la fréquence active du casque. Le niveau de performance réel dépend de la scène et du matériel. L’application détecte le CPU, la mémoire, le GPU associé au casque et la résolution recommandée par œil. Les sessions stéréo DLSS gérées utilisent temporairement DLSS SR 3.8.10 par défaut.
 
@@ -11,9 +11,13 @@ Pulse prépare une session OpenXR pour Assetto Corsa EVO. Par défaut, la **cibl
 
 ![Accueil de Pulse](docs/images/home-fr.png)
 
+## Quad view
+
+**Avancé → Quad view → Réglages et lancement** ouvre une fenêtre dédiée. Le profil F utilise Replay, DLAA et le recadrage Toolkit. Les réglages personnalisés de Quad view restent séparés de la stéréo. [Guide illustré](docs/premier-lancement.md#quad-view).
+
 ## Avant le premier lancement : DLSS SR
 
-Pulse 4.3.22 utilise **DLSS Super Resolution 3.8.10 par défaut** en stéréo DLSS gérée compatible. Si nécessaire, Pulse télécharge la version choisie depuis le serveur de DLSS Swapper, la vérifie, remplace temporairement la DLL SR du jeu, puis restaure l’original à la fermeture. Les fichiers NR et Frame Generation restent inchangés.
+Pulse 4.3.26 utilise **DLSS Super Resolution 3.8.10 par défaut** en stéréo DLSS gérée compatible. Si nécessaire, Pulse télécharge la version choisie depuis le serveur de DLSS Swapper, la vérifie, remplace temporairement la DLL SR du jeu, puis restaure l’original à la fermeture. Les fichiers NR et Frame Generation restent inchangés.
 
 Pour éviter le téléchargement et le remplacement, ouvre **Avancé → Réglages détaillés → Installation** avant de jouer et sélectionne **Conserver la DLL présente dans le jeu**. [Guide illustré](docs/premier-lancement.md#dlss-sr).
 
@@ -72,7 +76,7 @@ Pour les profils VR stéréo, Pulse conserve automatiquement la couche OpenXR Mi
 
 Utilisez la source **OpenXR Mirror Capture** dans OBS. Pulse ne fournit pas le [plugin OBS Mirror](https://github.com/Jabbah/OpenXR-Layer-OBSMirror), ne modifie pas les scènes et ne démarre ni diffusion ni enregistrement. La configuration Windows, les désactivations explicites et le mode Quad-view restent respectés. La compatibilité de la capture a été vérifiée en stéréo, pas en Quad-view.
 
-## Réglages 3D par profil · 4.3.22
+## Réglages 3D par profil · 4.3.26
 
 Dans **Avancé → Réglages 3D**, choisissez les effets volumétriques, le voile lumineux (Veil), la distance des rétroviseurs et la qualité du sol. Le panneau affiche les valeurs prévues au lancement, pas une mesure de FPS. Les choix sont conservés séparément pour chaque mode.
 
@@ -107,10 +111,10 @@ Cliquer sur le compteur **Objectif** ou sur **Paramètres → Cible FPS**. Le ch
 
 Si la configuration EVO de Le Dour est inactive, activez la visière puis vérifiez la proposition de réparation. Après confirmation, Pulse sauvegarde la configuration existante et remet à zéro le recadrage interne de Le Dour pour éviter une double coupe. En Personnalisé compatible, Cheeky VR suspend temporairement le VRS natif sans écraser sa valeur enregistrée.
 
-Les curseurs **Haut** et **Bas** restent visibles dans tous les modes, visière activée ou non. Les valeurs sont communes aux modes pour chaque casque et runtime. Elles indiquent la part retirée au-dessus et au-dessous de l’horizon, de 0 à 90 %. Pour voir davantage de ciel, réduisez **Haut**. Pour mieux voir les instruments, réduisez **Bas**.
+Les curseurs **Haut** et **Bas** restent visibles dans les modes stéréo, visière activée ou non. Les valeurs sont communes aux modes stéréo pour chaque casque et runtime. Elles indiquent la part retirée au-dessus et au-dessous de l’horizon, de 0 à 90 %. Pour voir davantage de ciel, réduisez **Haut**. Pour mieux voir les instruments, réduisez **Bas**.
 
 - Les deux valeurs à **0 %** enlèvent le recadrage vertical. **Réinitialiser** reprend le cadrage d’origine, qui n’est pas nécessairement nul.
-- Le recadrage s’applique en stéréo avec Toolkit. En Quad-view, en FG ×2 ou sans Toolkit, Pulse conserve les valeurs pour le prochain lancement compatible. Pulse actualise la résolution par œil, et, si l’apprentissage est actif, recalcule la densité de départ. Un cadrage personnalisé dispose d’un apprentissage distinct. Basculer la visière seule ne change pas le cadrage.
+- Le recadrage s’applique en stéréo avec Toolkit. En Quad-view natif, en FG ×2 ou sans Toolkit, Pulse conserve les valeurs pour le prochain lancement compatible. Pulse actualise la résolution par œil, et, si l’apprentissage est actif, recalcule la densité de départ. Un cadrage personnalisé dispose d’un apprentissage distinct. Basculer la visière seule ne change pas le cadrage.
 - OpenXR Toolkit applique la coupe pour la session. Pulse restaure les valeurs Toolkit à la sortie et ne modifie pas le fichier partagé de Le Dour. Les préréglages avancés, le mode Quad et FG ×2 ne reprennent pas ces deux curseurs.
 
 ## Apprentissage ciblé : choisir un essai représentatif
@@ -134,7 +138,7 @@ Le diagnostic est une estimation, pas une mesure directe du temps GPU. Le lanceu
 | Marge de fluidité | Densité réduite pour les scènes lourdes. |
 | Netteté prioritaire | Qualité de mise à l’échelle et détails à distance. |
 | Hardcore | DLAA à pleine densité lorsque le matériel le permet, sinon mise à l’échelle Qualité. La fluidité peut descendre sous la cible. |
-| Quad-view natif | Utilise la prise en charge annoncée par EVO et le runtime, sans superposer DLSS ni cadrage Toolkit. |
+| Quad view | Replay, DLAA, suivi du regard facultatif et recadrage Toolkit. Le mode natif EVO reste dans les réglages détaillés. |
 | Cheeky FG ×2 | Expérimental, non recommandé par défaut. À 72 Hz, vise 36 images calculées et 36 interpolées. Des exceptions répétées ont été observées sur EVO 0.10.2. |
 
 Le casque virtuel Le Dour utilise sa couche avec un cadrage Le Dour nul pour éviter un double recadrage. Utilisez la résolution détectée pour votre casque. Pulse ne copie pas la calibration ou les données oculaires d’un autre utilisateur.

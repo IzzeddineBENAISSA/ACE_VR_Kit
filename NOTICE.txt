@@ -1,4 +1,4 @@
-ACE VR Pulse 4.3.22 — By iYORIII Dz
+ACE VR Pulse 4.3.26 — By iYORIII Dz
 Copyright © 2026 iYORIII Dz. All rights reserved in the original Pulse components.
 
 The public package is provided for download and use. Publication does not place

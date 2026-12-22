@@ -1,8 +1,8 @@
-# ACE VR Pulse 4.3.22
+# ACE VR Pulse 4.3.26
 
 **By iYORIII Dz** · Assetto Corsa EVO · Windows x64 · English / [Français](README.fr.md)
 
-[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.22/ACE-VR-Pulse-4.3.22-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.22) · [Verify your download](PUBLICATION.md)
+[**Download for Windows x64**](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.26/ACE-VR-Pulse-4.3.26-win-x64.zip) · [Release notes](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/tag/v4.3.26) · [Verify your download](PUBLICATION.md)
 
 Pulse prepares OpenXR sessions for Assetto Corsa EVO. It detects your CPU, GPU, memory and headset resolution, then suggests a rendering profile and a frame rate target. By default, the target follows the active headset refresh rate. Actual performance depends on your hardware, settings and the scene.
 
@@ -10,9 +10,13 @@ Pulse prepares OpenXR sessions for Assetto Corsa EVO. It detects your CPU, GPU, 
 
 ![Pulse dashboard](docs/images/home-en.png)
 
+## Quad view
+
+Open **Advanced → Quad view → Settings and launch** to adjust Profile F, which combines Replay, DLAA and Toolkit cropping. Quad view has its own Custom slot, separate from stereo. [Illustrated guide](docs/first-run.md#quad-view).
+
 ## Before your first launch: DLSS SR
 
-**4.3.22 defaults to DLSS Super Resolution 3.8.10** for compatible managed stereo launches. Pulse can download a missing version from the DLSS Swapper server, verify it, temporarily switch the game’s SR file, then restore the original on exit. NR and Frame Generation files are untouched.
+**4.3.26 defaults to DLSS Super Resolution 3.8.10** for compatible managed stereo launches. Pulse can download a missing version from the DLSS Swapper server, verify it, temporarily switch the game’s SR file, then restore the original on exit. NR and Frame Generation files are untouched.
 
 To avoid the download and file switch, open **Advanced → Detailed settings → Installation** before playing and choose **Conserver la DLL présente dans le jeu**. [Illustrated instructions](docs/first-run.md#dlss-sr).
 
@@ -43,7 +47,7 @@ Pulse skips disconnected Steam libraries. If necessary, choose **Locate EVO** an
 | Clarity first | Favor sharper distant objects. |
 | Hardcore | Prefer full-density DLAA where supported, otherwise Quality upscaling. The frame rate may fall below target. |
 | Custom | Reuse the graphics and VR changes you applied in EVO. Learning applies temporary adjustments. |
-| Native quad views | Use EVO and runtime support without stacking DLSS or Toolkit cropping. |
+| Quad view | Replay with DLAA, optional gaze tracking and Toolkit cropping. Native EVO quad views remain in Detailed settings. |
 | Cheeky FG ×2 | Experimental interpolation, not twice the native frame rate. Repeated exceptions have occurred on EVO 0.10.2. |
 
 **Per-profile 3D settings:** Advanced → 3D settings offers per-mode Volumetrics, Veil, Mirror view distance and Ground quality controls. Profile preserves the original value. Save applies your choices at the next managed launch. Use profile for all → Save clears this mode’s overrides. The protected game-settings mode remains read-only. No executable, game assets or collision settings are patched.
@@ -73,7 +77,7 @@ Monitoring counts OpenXR submissions, not physical display refreshes. Turning mo
 
 **DLSS 5 NR and profile memory:** In VR modules, turn on Cheeky, VR menu and eye tracking, then DLSS 5 NR. The optional switch is off on new installs. It requests a single foveated Cheeky pass before upscaling on stereo profiles, including Performance first, not in Quad-view or FG ×2. NVIDIA-signed NR runtime and active DLSS required. This is not the native EVO NR toggle. FPS may decrease. Pulse distinguishes requested from confirmed processing using this launch’s Cheeky log. It remembers the last valid rendering profile across restarts. Turning off learning temporarily uses the game profile without forgetting the selection.
 
-**Vertical crop:** Top and Bottom are visible in every mode, even with the visor off. Values are shared across modes for each headset and runtime. In native quad views, FG ×2 or without Toolkit, Pulse saves changes but suspends cropping until a compatible stereo launch. Wake the headset and refresh if measurement is missing. Set both to 0% for no vertical crop; Reset returns to the original framing.
+**Vertical crop:** Stereo Top and Bottom controls are visible in stereo profiles, even with the visor off. Values are shared across stereo modes for each headset and runtime. In native quad views, FG ×2 or without Toolkit, Pulse saves changes but suspends cropping until a compatible stereo launch. Wake the headset and refresh if measurement is missing. Set both to 0% for no vertical crop; Reset returns to the original framing.
 
 **OBS:** Pulse now keeps the installed and enabled OpenXR Mirror Capture layer in stereo VR launches. Restart EVO from this version, then use the existing OpenXR Mirror Capture source in OBS. This does not install plugins or change OBS scenes, recording or streaming settings. The mirror is not forced into quad views.
 

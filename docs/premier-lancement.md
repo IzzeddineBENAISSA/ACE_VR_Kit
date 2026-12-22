@@ -1,6 +1,6 @@
-# Ton premier profil VR · Pulse 4.3.22
+# Ton premier profil VR · Pulse 4.3.26
 
-[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.22/ACE-VR-Pulse-4.3.22-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
+[English](first-run.md) · [Télécharger pour Windows x64](https://github.com/IzzeddineBENAISSA/ACE_VR_Kit/releases/download/v4.3.26/ACE-VR-Pulse-4.3.26-win-x64.zip) · [Vérifier le ZIP](../PUBLICATION.md)
 
 **Commence en Équilibre adaptatif. Teste sur ton parcours habituel. Garde le réglage que tu as essayé, pas une proposition encore jamais testée.**
 
@@ -40,7 +40,7 @@ Avec une RTX compatible, active **Cheeky** et **Menu VR et suivi du regard** si 
 
 ### Recadrage dans tous les modes
 
-Les curseurs **Haut** et **Bas** sont partagés entre les modes pour ce casque et ce runtime, avec ou sans visière. En Quad-view, en FG ×2 ou sans Toolkit, tu peux les régler pour le prochain lancement stéréo compatible. S’ils sont grisés, réveille le casque et clique sur **Actualiser**.
+Les curseurs **Haut** et **Bas** sont partagés entre les modes stéréo pour ce casque et ce runtime, avec ou sans visière. En Quad-view natif, en FG ×2 ou sans Toolkit, tu peux les régler pour le prochain lancement stéréo compatible. S’ils sont grisés, réveille le casque et clique sur **Actualiser**.
 
 Si Pulse propose de réparer Le Dour, lis le message avant de confirmer. Si **DLSS 5 NR** reste indisponible, regarde la raison dans **Modules VR**. Il faut une RTX compatible, le DLSS actif, Cheeky VR et un module NR signé par NVIDIA. Désactive la génération d’images et le NR natifs dans EVO. Pulse suspend le VRS natif en conflit uniquement pour la session Personnalisé gérée.
 
@@ -52,7 +52,7 @@ Si la fluidité passe avant les détails, essaie **Marge de fluidité**. Pour mi
 
 ![Avancé : Équilibre adaptatif sélectionné dans les modes de rendu](images/profiles-fr.png)
 
-*Note pour la 4.3.22 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
+*Note pour la 4.3.26 : le descriptif Hardcore indique encore que l’apprentissage est désactivé. Ce mode apprend bien, avec des ajustements plus légers pour préserver la qualité.*
 
 ## 4. Régler la cible et rouler
 
@@ -91,6 +91,15 @@ Garde le même serveur, la même voiture, le même trajet et des conditions de t
 Après un lancement géré par Pulse, applique tes modifications graphiques ou VR dans EVO, puis quitte normalement. Pulse te demande confirmation une fois par session modifiée, même en Personnalisé. **OK** crée ou remplace le profil Personnalisé et le sélectionne immédiatement. **Ignorer**, Échap ou la fermeture de la fenêtre conservent ton profil et ton mode Pulse précédents. Cette action est distincte de la validation d’un essai d’apprentissage. Les ajustements automatiques ne déclenchent pas la fenêtre.
 
 ![Confirmation en fin de session avec Ignorer et OK](images/custom-fr.png)
+
+## Quad view
+
+1. Initialise EVO en VR et vérifie que le casque est détecté. Ce mode utilise le DLSS sur une carte RTX. Laisse l’apprentissage activé pour accéder aux profils ; Quad view est exclu des ajustements automatiques.
+2. Ouvre **Avancé → Quad view → Réglages et lancement**. Commence avec **Profil F** : Replay, DLAA, densité EVO 75 %, reflets élevés et ombres d’écran désactivées. Cheeky et Le Dour sont suspendus.
+3. Ajuste la zone nette et le recadrage vertical, puis clique sur **Enregistrer** ou **Lancer EVO en VR**. Ctrl + F2 ouvre Toolkit ; Ctrl + Alt + flèches ouvre le menu Replay.
+4. Si tu modifies les graphismes dans EVO, applique les réglages puis ferme normalement le jeu. **OK** enregistre les changements compatibles et sélectionne **Quad view → Personnalisé**. **Ignorer** laisse les profils Pulse intacts. Conserve le DLAA, le mode Single Pass Stereo et la désactivation du MSAA, de la fovéation native et de la génération d’images.
+
+![Réglages de Quad view](images/quad-fr.png)
 
 ## Diagnostic facultatif
 
